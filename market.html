@@ -1691,7 +1691,7 @@ footer {
             <button class="close-btn" data-close-modal="sellerModal" aria-label="Close seller form">×</button>
         </div>
         <p class="modal-description">
-            Complete product verification below. Your details, media, live face check, and timestamp will be packaged securely for WhatsApp submission to ORIX Admin (<strong>07075439787</strong>).
+            Complete product verification below. Your details, media, live face check, and timestamp will be packaged securely for WhatsApp submission to ORIX Admin (<strong>MARKET ADMINISTRATOR</strong>).
         </p>
 
         <div class="security-pill">
@@ -1848,7 +1848,7 @@ footer {
             </div>
 
             <p class="notice">
-                Tap below to verify and package your details, timestamp, 3 product images, ownership proof, and live face video for WhatsApp (<strong>07075439787</strong>). All uploaded verification files expire in <strong>24 hours</strong>.
+                Tap below to verify and package your details, timestamp, 3 product images, ownership proof, and live face video for WhatsApp (<strong>MARKETING ADMINISTRATOR</strong>). All uploaded verification files expire in <strong>24 hours</strong>.
             </p>
 
             <button class="btn btn-primary" type="submit" id="sellerSubmitBtn">
@@ -1859,7 +1859,7 @@ footer {
             <div class="wa-ready-panel" id="waReadyPanel">
                 <h4>✅ Request Packaged — Expires in 24 Hours</h4>
                 <p id="waReadyNote">
-                    Your details, timestamp, and verification media are ready. Tap the button below to open WhatsApp to <strong>07075439787</strong> and press <strong>Send</strong>.
+                    Your details, timestamp, and verification media are ready. Tap the button below to open WhatsApp to <strong>MARKETING ADMINISTRATOR</strong> and press <strong>Send</strong>.
                 </p>
                 <div class="wa-actions">
                     <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
@@ -2943,7 +2943,7 @@ document.getElementById("sellerForm").addEventListener("submit", async e => {
         navigator.canShare && navigator.canShare({ files: sellerMediaState.preparedFiles })
     );
     waShareFilesBtn.style.display = canNativeShareFiles ? "inline-flex" : "none";
-    waReadyNote.innerHTML = `All 3 product photos, ownership proof, and your live face video are securely uploaded and will <strong>auto-delete at ${escapeHTML(readableExpiry)}</strong>. Tap below to open WhatsApp to <strong>07075439787</strong> and press <strong>Send</strong>.`;
+    waReadyNote.innerHTML = `All 3 product photos, ownership proof, and your live face video are securely uploaded and will <strong>auto-delete at ${escapeHTML(readableExpiry)}</strong>. Tap below to open WhatsApp to <strong>07075>MARKET ADMIN</strong> and press <strong>Send</strong>.`;
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     showToast("Opening WhatsApp — tap Send to complete your request!");
