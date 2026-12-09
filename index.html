@@ -14,7 +14,7 @@
     <!-- Firebase SDKs (Compat versions) -->
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>    
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-analytics-compat.js"></script>
 
     <style>
@@ -189,7 +189,7 @@
             font-weight: 700;
             border: 1px solid transparent;
             cursor: pointer;
-            transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+            transition: transform 0.25s, box-shadow 0.25s, background 0.25s, border-color 0.25s;
         }
 
         .btn:hover {
@@ -214,6 +214,66 @@
 
         .btn-outline:hover {
             border-color: var(--primary);
+        }
+
+        /* Prominent Google Play Store Button */
+
+        .btn-playstore {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            background: var(--gradient);
+            color: #07101b;
+            border: 1px solid rgba(56, 232, 255, 0.55);
+            box-shadow: 0 8px 30px rgba(56, 232, 255, 0.28), 0 0 22px rgba(119, 101, 255, 0.22);
+            cursor: pointer;
+            transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+        }
+
+        .btn-playstore:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 38px rgba(56, 232, 255, 0.42), 0 0 28px rgba(119, 101, 255, 0.35);
+            filter: brightness(1.05);
+        }
+
+        .btn-playstore .playstore-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .btn-playstore .playstore-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.15;
+            text-align: left;
+        }
+
+        .btn-playstore .playstore-eyebrow {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .btn-playstore .playstore-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links a.btn-primary {
+            color: #07101b;
+        }
+
+        .nav-links a.btn-primary:hover {
+            color: #07101b;
         }
 
         .menu-toggle {
@@ -316,6 +376,7 @@
         .hero-buttons {
             display: flex;
             flex-wrap: wrap;
+            align-items: center;
             gap: 14px;
         }
 
@@ -854,7 +915,7 @@
             font-size: 12px;
             line-height: 1.9;
         }
-        
+
         .roadmap-card ul {
             color: var(--muted);
             font-size: 12px;
@@ -909,19 +970,20 @@
         .community-buttons {
             display: flex;
             justify-content: center;
+            align-items: center;
             flex-wrap: wrap;
             gap: 14px;
         }
 
         /* Footer */
-        footer { padding: 60px 0 25px; }
+        footer { padding: 60px 0 30px; }
 
         .footer-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             gap: 50px;
-            padding-bottom: 45px;
+            padding-bottom: 40px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -954,6 +1016,66 @@
         }
 
         .footer-column a:hover { color: var(--primary); }
+
+        /* Social Handle Buttons Bar */
+        .footer-socials-section {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-socials-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(19, 27, 51, 0.7);
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 600;
+            transition: transform 0.25s, border-color 0.25s, background 0.25s, box-shadow 0.25s;
+        }
+
+        .social-btn svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            background: rgba(56, 232, 255, 0.1);
+            box-shadow: 0 6px 20px rgba(56, 232, 255, 0.16);
+            color: #ffffff;
+        }
+
+        .social-btn.youtube:hover { border-color: #ff3b3b; background: rgba(255, 59, 59, 0.12); box-shadow: 0 6px 20px rgba(255, 59, 59, 0.18); }
+        .social-btn.telegram:hover { border-color: #2aabee; background: rgba(42, 171, 238, 0.12); box-shadow: 0 6px 20px rgba(42, 171, 238, 0.18); }
+        .social-btn.whatsapp:hover { border-color: #25d366; background: rgba(37, 211, 102, 0.12); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.18); }
+        .social-btn.facebook:hover { border-color: #1877f2; background: rgba(24, 119, 242, 0.12); box-shadow: 0 6px 20px rgba(24, 119, 242, 0.18); }
+        .social-btn.x-social:hover { border-color: #ffffff; background: rgba(255, 255, 255, 0.1); box-shadow: 0 6px 20px rgba(255, 255, 255, 0.12); }
+        .social-btn.playstore:hover { border-color: var(--primary); background: rgba(56, 232, 255, 0.14); }
 
         .footer-bottom {
             padding-top: 23px;
@@ -1041,12 +1163,16 @@
         @media (max-width: 400px) {
             .logo { font-size: 19px; }
             .logo-symbol { width: 34px; height: 34px; }
-            .hero-buttons .btn { width: 100%; }
+            .hero-buttons .btn,
+            .hero-buttons .btn-playstore,
+            .community-buttons .btn,
+            .community-buttons .btn-playstore { width: 100%; }
             .floating-card { padding: 10px; }
             .floating-card strong { font-size: 10px; }
             .token-grid { grid-template-columns: 1fr; }
             .token-item { border-right: 0 !important; border-bottom: 1px solid var(--border) !important; }
             .token-item:last-child { border-bottom: 0 !important; }
+            .social-btn { flex: 1 1 130px; justify-content: center; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1088,8 +1214,8 @@
                 <li><a href="#tokenomics">Tokenomics</a></li>
                 <li><a href="#roadmap">Roadmap</a></li>
                 <li>
-                    <a href="#community" class="btn btn-primary nav-cta">
-                        Start Earning ↗
+                    <a href="https://play.google.com/store/apps/details?id=com.dex.orix" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta">
+                        Get on Play Store ↗
                     </a>
                 </li>
             </ul>
@@ -1107,7 +1233,7 @@
 
                     <div class="status-badge">
                         <span class="status-dot"></span>
-                        LIVE ON ANDROID
+                        LIVE ON GOOGLE PLAY STORE
                     </div>
 
                     <h1>
@@ -1117,20 +1243,30 @@
                     </h1>
 
                     <p class="hero-description">
-                        Welcome to ORIX R3VOLUTION— the ultimate crypto earning ecosystem. 
-                        Mine tokens directly from your phone, complete daily tasks, and spend 
+                        Welcome to ORIX R3VOLUTION— the ultimate crypto earning ecosystem.
+                        Mine tokens directly from your phone, complete daily tasks, and spend
                         your rewards on real products in our integrated Web Market.
                     </p>
 
                     <div class="hero-buttons">
-                        <!-- Link to your marketplace -->
-                        <a href="market.html" class="btn btn-primary">
-                            Shop on MarketPlug <span>→</span>
+                        <!-- Prominent Google Play Store Download Button -->
+                        <a href="https://play.google.com/store/apps/details?id=com.dex.orix"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-playstore"
+                           aria-label="Download ORIX REVOLUTION on Google Play Store">
+                            <svg class="playstore-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zm11.244 11.244l2.752 2.752-11.67 6.625 8.918-9.377zm3.884-2.18l2.517 1.428c.995.565.995 1.823 0 2.388l-2.517 1.428-3.035-3.035 3.035-2.209zM5.935 1.565l11.67 6.625-2.752 2.752-8.918-9.377z"/>
+                            </svg>
+                            <span class="playstore-text">
+                                <span class="playstore-eyebrow">GET IT ON</span>
+                                <span class="playstore-label">Google Play</span>
+                            </span>
                         </a>
 
-                        <!-- Link to your app download -->
-                        <a href="#about" class="btn btn-outline">
-                            Download the App ↗
+                        <!-- Link to your marketplace -->
+                        <a href="market.html" class="btn btn-outline">
+                            Shop on MarketPlug <span>→</span>
                         </a>
                     </div>
 
@@ -1219,7 +1355,7 @@
                     </h2>
 
                     <p class="section-description">
-                        ORIX is built differently. We combine mobile mining with immediate, 
+                        ORIX is built differently. We combine mobile mining with immediate,
                         real-world utility through an integrated e-commerce platform.
                     </p>
                 </div>
@@ -1230,17 +1366,17 @@
                         <div class="feature-icon">◈</div>
                         <h3>Mining & Rewards</h3>
                         <p>
-                            Simulate crypto mining directly from your Android device. Build your daily streak, 
+                            Simulate crypto mining directly from your Android device. Build your daily streak,
                             use mining boosts, and generate ORIX tokens effortlessly.
                         </p>
-                        <a href="#about" class="feature-link">Start Mining <span>→</span></a>
+                        <a href="https://play.google.com/store/apps/details?id=com.dex.orix" target="_blank" rel="noopener noreferrer" class="feature-link">Download & Start Mining <span>→</span></a>
                     </article>
 
                     <article class="feature-card reveal">
                         <div class="feature-icon">▣</div>
                         <h3>The MarketPlug</h3>
                         <p>
-                            Don't just hold tokens—spend them. Use your mined ORIX to purchase digital assets 
+                            Don't just hold tokens—spend them. Use your mined ORIX to purchase digital assets
                             and physical goods directly from our live Web Marketplace.
                         </p>
                         <a href="market.html" class="feature-link">Browse Products <span>→</span></a>
@@ -1250,7 +1386,7 @@
                         <div class="feature-icon">⌘</div>
                         <h3>Tasks & Withdrawals</h3>
                         <p>
-                            Complete sponsored tasks, spin the fortune wheel, and refer friends to multiply your earnings. 
+                            Complete sponsored tasks, spin the fortune wheel, and refer friends to multiply your earnings.
                             Convert eligible ORIX balances directly to USDT.
                         </p>
                         <a href="#community" class="feature-link">Learn How to Earn <span>→</span></a>
@@ -1271,11 +1407,11 @@
                         <span class="gradient-text">Free Crypto.</span>
                     </h2>
                     <p>
-                        We believe that crypto earning should be accessible to everyone, without requiring 
+                        We believe that crypto earning should be accessible to everyone, without requiring
                         expensive hardware or upfront investments.
                     </p>
                     <p>
-                        ORIX REVOLUTION bridges the gap between digital earning and real-world spending. 
+                        ORIX REVOLUTION bridges the gap between digital earning and real-world spending.
                         It isn't just another coin waiting for a mainnet—it is a fully functional digital economy.
                     </p>
 
@@ -1384,7 +1520,7 @@
                 </div>
 
                 <p class="token-disclaimer">
-                    ORIX is currently a utility token native to the ORIX Android App and MarketPlug. 
+                    ORIX is currently a utility token native to the ORIX Android App and MarketPlug.
                     Mainnet blockchain deployment dates and token generation events (TGE) will be officially announced in the future.
                 </p>
 
@@ -1474,14 +1610,26 @@
                         <span class="gradient-text">Starts With You.</span>
                     </h2>
                     <p>
-                        Be part of the ORIX REVOLUTION journey. Download the app, start mining for free, 
+                        Be part of the ORIX REVOLUTION journey. Download the app on Google Play, start mining for free,
                         and join thousands of users participating in our growing digital economy.
                     </p>
                     <div class="community-buttons">
-                        <a href="#" class="btn btn-primary community-link">
-                            Download the Android App ↗
+                        <a href="https://play.google.com/store/apps/details?id=com.dex.orix"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-playstore">
+                            <svg class="playstore-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zm11.244 11.244l2.752 2.752-11.67 6.625 8.918-9.377zm3.884-2.18l2.517 1.428c.995.565.995 1.823 0 2.388l-2.517 1.428-3.035-3.035 3.035-2.209zM5.935 1.565l11.67 6.625-2.752 2.752-8.918-9.377z"/>
+                            </svg>
+                            <span class="playstore-text">
+                                <span class="playstore-eyebrow">GET IT ON</span>
+                                <span class="playstore-label">Google Play</span>
+                            </span>
                         </a>
-                        <a href="#" class="btn btn-outline community-link">
+                        <a href="https://t.me/delakrypto_coins_that_pay"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-outline">
                             Join Telegram Community ↗
                         </a>
                     </div>
@@ -1521,15 +1669,89 @@
                         <h4>Token</h4>
                         <a href="#tokenomics">Token Overview</a>
                         <a href="#roadmap">Development Roadmap</a>
-                        <a href="#community">App Download</a>
+                        <a href="https://play.google.com/store/apps/details?id=com.dex.orix" target="_blank" rel="noopener noreferrer">Download on Google Play</a>
                     </div>
 
                     <div class="footer-column">
                         <h4>Community</h4>
-                        <a href="#" class="community-link">Telegram</a>
-                        <a href="#" class="community-link">Twitter / X</a>
-                        <a href="#" class="community-link">Contact Admin</a>
+                        <a href="https://t.me/delakrypto_coins_that_pay" target="_blank" rel="noopener noreferrer">Telegram</a>
+                        <a href="https://x.com/RevolutionOrix" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+                        <a href="https://whatsapp.com/channel/0029Vb93yTy7T8bPomQenE0B" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+                        <a href="https://www.facebook.com/share/1UeDdfWToo/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="https://youtu.be/uzXn-lvVLm8?si=9FknLIah4JfvxEtP" target="_blank" rel="noopener noreferrer">YouTube</a>
                     </div>
+                </div>
+            </div>
+
+            <!-- Official Social Media & App Handle Buttons -->
+            <div class="footer-socials-section">
+                <span class="footer-socials-title">Connect With ORIX REVOLUTION</span>
+                <div class="social-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=com.dex.orix"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-btn playstore"
+                       aria-label="ORIX REVOLUTION on Google Play Store">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zm11.244 11.244l2.752 2.752-11.67 6.625 8.918-9.377zm3.884-2.18l2.517 1.428c.995.565.995 1.823 0 2.388l-2.517 1.428-3.035-3.035 3.035-2.209zM5.935 1.565l11.67 6.625-2.752 2.752-8.918-9.377z"/>
+                        </svg>
+                        <span>Play Store</span>
+                    </a>
+
+                    <a href="https://youtu.be/uzXn-lvVLm8?si=9FknLIah4JfvxEtP"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-btn youtube"
+                       aria-label="ORIX REVOLUTION on YouTube">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                        <span>YouTube</span>
+                    </a>
+
+                    <a href="https://t.me/delakrypto_coins_that_pay"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-btn telegram"
+                       aria-label="ORIX REVOLUTION Official Telegram Community">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                        <span>Telegram</span>
+                    </a>
+
+                    <a href="https://whatsapp.com/channel/0029Vb93yTy7T8bPomQenE0B"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-btn whatsapp"
+                       aria-label="ORIX REVOLUTION WhatsApp Channel">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                        </svg>
+                        <span>WhatsApp</span>
+                    </a>
+
+                    <a href="https://www.facebook.com/share/1UeDdfWToo/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-btn facebook"
+                       aria-label="ORIX REVOLUTION on Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        <span>Facebook</span>
+                    </a>
+
+                    <a href="https://x.com/RevolutionOrix"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social-btn x-social"
+                       aria-label="ORIX REVOLUTION on X">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span>X (Twitter)</span>
+                    </a>
                 </div>
             </div>
 
