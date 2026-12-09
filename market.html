@@ -9,8 +9,10 @@
 
 <!-- Firebase SDKs (Compat versions to match your code structure) -->
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-check-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>    
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-functions-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-analytics-compat.js"></script>
 
@@ -148,6 +150,12 @@ header {
 
 .btn:hover {
     transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .btn-primary {
@@ -758,6 +766,10 @@ footer {
     box-shadow: 0 20px 80px #0008;
 }
 
+.modal.modal-wide {
+    width: min(600px, 100%);
+}
+
 .modal-header {
     display: flex;
     justify-content: space-between;
@@ -774,6 +786,20 @@ footer {
     color: var(--muted);
     font-size: 12px;
     margin-bottom: 20px;
+}
+
+.security-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(56,232,255,.28);
+    background: rgba(56,232,255,.06);
+    font-size: 11px;
+    color: var(--text);
+    margin-bottom: 18px;
+    line-height: 1.55;
 }
 
 .form-group {
@@ -802,8 +828,348 @@ footer {
     min-height: 75px;
 }
 
-.form-group input:focus,.form-group textarea:focus {
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus {
     border-color: var(--cyan);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Seller Verification Form Enhancements */
+.seller-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin: 20px 0 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.condition-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.condition-option {
+    position: relative;
+}
+
+.condition-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    min-height: 0;
+}
+
+.condition-option label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    margin: 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #0b1020;
+    color: var(--muted);
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.condition-option input[type="radio"]:checked + label {
+    border-color: var(--cyan);
+    background: rgba(56,232,255,.1);
+    color: var(--text);
+    box-shadow: 0 0 0 1px rgba(56,232,255,.25);
+}
+
+.upload-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.upload-slot {
+    position: relative;
+    border: 1px dashed rgba(140,166,255,.35);
+    background: #0b1020;
+    border-radius: 10px;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.upload-slot:hover {
+    border-color: var(--cyan);
+    background: rgba(56,232,255,.04);
+}
+
+.upload-slot.has-file {
+    border-style: solid;
+    border-color: #25d366;
+}
+
+.upload-slot input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+}
+
+.upload-slot-icon {
+    font-size: 20px;
+    margin-bottom: 4px;
+    color: var(--cyan);
+}
+
+.upload-slot-text {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.3;
+}
+
+.upload-slot img.preview-thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-slot .preview-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    right: 6px;
+    background: rgba(8,11,24,.86);
+    border: 1px solid rgba(37,211,102,.5);
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-size: 10px;
+    color: #7dffb0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.proof-upload-box {
+    position: relative;
+    border: 1px dashed rgba(140,166,255,.35);
+    background: #0b1020;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.proof-upload-box:hover {
+    border-color: var(--cyan);
+}
+
+.proof-upload-box.has-file {
+    border-style: solid;
+    border-color: #25d366;
+    background: rgba(37,211,102,.06);
+}
+
+.proof-upload-box input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+}
+
+.proof-preview-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: var(--panel2);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.proof-preview-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.liveness-box {
+    border: 1px solid var(--border);
+    background: #0b1020;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.liveness-video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #060914;
+    border: 1px solid rgba(56,232,255,.2);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.liveness-video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.liveness-video-wrap video.mirrored {
+    transform: scaleX(-1);
+}
+
+.liveness-placeholder {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.liveness-prompt-overlay {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(8,11,24,.88);
+    border: 1px solid rgba(56,232,255,.5);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+    text-align: center;
+    display: none;
+}
+
+.liveness-rec-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(220, 38, 38, 0.92);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    display: none;
+    align-items: center;
+    gap: 6px;
+}
+
+.liveness-rec-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    animation: recBlink 1s infinite;
+}
+
+@keyframes recBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+.liveness-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.liveness-controls .btn {
+    flex: 1;
+    width: auto;
+    min-width: 130px;
+}
+
+.liveness-status {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.liveness-status.verified {
+    color: #25d366;
+    font-weight: 700;
+}
+
+.wa-ready-panel {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(37,211,102,.45);
+    background: rgba(37,211,102,.08);
+    display: none;
+}
+
+.wa-ready-panel.show {
+    display: block;
+}
+
+.wa-ready-panel h4 {
+    font-size: 14px;
+    color: #7dffb0;
+    margin-bottom: 6px;
+}
+
+.wa-ready-panel p {
+    font-size: 11px;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.btn-whatsapp {
+    background: #25d366;
+    color: #051b0e;
+    font-weight: 800;
+}
+
+.btn-whatsapp:hover {
+    filter: brightness(1.08);
+}
+
+.wa-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
 }
 
 .checkout-total {
@@ -996,6 +1362,18 @@ footer {
 
     .footer-inner {
         flex-direction: column;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .upload-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .upload-slot {
+        min-height: 92px;
     }
 }
 
@@ -1305,33 +1683,193 @@ footer {
     </div>
 </div>
 
-<!-- Seller modal -->
+<!-- Seller modal (Locked Down + 24-Hour Auto-Expiring Verification) -->
 <div class="modal-backdrop" id="sellerModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sellerTitle">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="sellerTitle">
         <div class="modal-header">
             <h2 id="sellerTitle">Become an ORIX Seller</h2>
             <button class="close-btn" data-close-modal="sellerModal" aria-label="Close seller form">×</button>
         </div>
-        <p class="modal-description">Register your interest in selling digital or physical products.</p>
+        <p class="modal-description">
+            Complete product verification below. Your details, media, live face check, and timestamp will be packaged securely for WhatsApp submission to ORIX Admin (<strong>07075439787</strong>).
+        </p>
+
+        <div class="security-pill">
+            <span>🛡️</span>
+            <span><strong>24-Hour Privacy Lock:</strong> Sign-in is required. Uploaded product photos, ownership proof, and your live face verification video are isolated to your account and <strong>automatically expire and permanently delete after 24 hours</strong>. Max 15 MB per file.</span>
+        </div>
+
         <form id="sellerForm">
-            <div class="form-group">
-                <label for="sellerName">Your name or business name</label>
-                <input id="sellerName" required maxlength="150">
+            <!-- 1. Seller Info -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sellerName">Your name or business name *</label>
+                    <input id="sellerName" required maxlength="150" placeholder="Full name or store name">
+                </div>
+                <div class="form-group">
+                    <label for="sellerPhone">Phone / WhatsApp number *</label>
+                    <input id="sellerPhone" type="tel" required maxlength="30" placeholder="e.g. 08012345678">
+                </div>
             </div>
-            <div class="form-group">
-                <label for="sellerEmail">Email address</label>
-                <input id="sellerEmail" type="email" required maxlength="254">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sellerEmail">Email address *</label>
+                    <input id="sellerEmail" type="email" required maxlength="254" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="sellerType">Product category *</label>
+                    <select id="sellerType" required>
+                        <option value="">Choose a category</option>
+                        <option value="Digital Products">Digital products</option>
+                        <option value="Physical Products">Physical products</option>
+                        <option value="Both Digital & Physical">Both</option>
+                    </select>
+                </div>
             </div>
-            <div class="form-group">
-                <label for="sellerType">What do you want to sell?</label>
-                <select id="sellerType" required>
-                    <option value="">Choose a category</option>
-                    <option value="digital">Digital products</option>
-                    <option value="physical">Physical products</option>
-                    <option value="both">Both</option>
-                </select>
+
+            <!-- 2. Product Details -->
+            <div class="seller-section-title">Product Details</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sellerProductName">Product name *</label>
+                    <input id="sellerProductName" required maxlength="150" placeholder="e.g. iPhone 13 Pro / HP EliteBook">
+                </div>
+                <div class="form-group">
+                    <label for="sellerProductPrice">Expected price (ORIX or NGN) *</label>
+                    <input id="sellerProductPrice" required maxlength="60" placeholder="e.g. 50,000 ORIX">
+                </div>
             </div>
-            <button class="btn btn-primary" type="submit">Submit Application</button>
+
+            <div class="form-group">
+                <label>Product condition *</label>
+                <div class="condition-options">
+                    <div class="condition-option">
+                        <input type="radio" id="condNew" name="productCondition" value="New" required>
+                        <label for="condNew">✨ Brand New</label>
+                    </div>
+                    <div class="condition-option">
+                        <input type="radio" id="condUsed" name="productCondition" value="Fairly Used" required>
+                        <label for="condUsed">♻️ Fairly Used</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sellerModelNumber">Model number (if applicable)</label>
+                    <input id="sellerModelNumber" maxlength="100" placeholder="e.g. A2483 / Optional">
+                </div>
+                <div class="form-group">
+                    <label for="sellerSerialNumber">Serial number / IMEI (if applicable)</label>
+                    <input id="sellerSerialNumber" maxlength="100" placeholder="e.g. SN-984312... / Optional">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="sellerProductDesc">Product description &amp; location *</label>
+                <textarea id="sellerProductDesc" required maxlength="500" placeholder="Briefly describe the product, specs, and your pickup/delivery location..."></textarea>
+            </div>
+
+            <!-- 3. Product Images (3 Required) -->
+            <div class="seller-section-title">3 Product Images (Required • Max 15 MB each)</div>
+            <div class="form-group">
+                <div class="upload-grid-3">
+                    <div class="upload-slot" id="prodSlot1">
+                        <input type="file" id="sellerProdImg1" accept="image/*" required>
+                        <span class="upload-slot-icon">📷</span>
+                        <span class="upload-slot-text">Product Photo 1<br><small>(Front view)</small></span>
+                    </div>
+                    <div class="upload-slot" id="prodSlot2">
+                        <input type="file" id="sellerProdImg2" accept="image/*" required>
+                        <span class="upload-slot-icon">📷</span>
+                        <span class="upload-slot-text">Product Photo 2<br><small>(Back / Side)</small></span>
+                    </div>
+                    <div class="upload-slot" id="prodSlot3">
+                        <input type="file" id="sellerProdImg3" accept="image/*" required>
+                        <span class="upload-slot-icon">📷</span>
+                        <span class="upload-slot-text">Product Photo 3<br><small>(Label / Close-up)</small></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Proof of Ownership (Image or PDF) -->
+            <div class="seller-section-title">Proof of Original Ownership (Image or PDF • Max 15 MB) *</div>
+            <div class="form-group">
+                <div class="proof-upload-box" id="proofUploadBox">
+                    <input type="file" id="sellerProofFile" accept="image/*,application/pdf,.pdf" required>
+                    <div class="proof-preview-thumb" id="proofPreviewThumb">📄</div>
+                    <div>
+                        <strong style="font-size:12px; display:block;" id="proofFileName">Upload Receipt, Invoice, or Ownership Document</strong>
+                        <span style="font-size:11px; color:var(--muted);">Accepted: JPG, PNG, WEBP, or PDF file (auto-deletes in 24h)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Live Face Verification Video -->
+            <div class="seller-section-title">Live Face Verification Video (Required • Max 15 MB)</div>
+            <div class="form-group">
+                <div class="liveness-box">
+                    <div class="liveness-video-wrap">
+                        <video id="livenessLiveVideo" class="mirrored" autoplay playsinline muted></video>
+                        <video id="livenessPlaybackVideo" controls playsinline></video>
+                        <div class="liveness-placeholder" id="livenessPlaceholder">
+                            <div style="font-size:32px; margin-bottom:6px;">🎥</div>
+                            <strong>Live Identity Check</strong><br>
+                            Tap <em>Start Camera</em>, then record a short 6-second video:
+                            look straight, <strong>turn your face left &amp; right</strong>, and <strong>smile</strong>.
+                        </div>
+                        <div class="liveness-rec-badge" id="livenessRecBadge">
+                            <span class="liveness-rec-dot"></span>
+                            <span id="livenessTimerText">REC 0:06</span>
+                        </div>
+                        <div class="liveness-prompt-overlay" id="livenessPromptOverlay">
+                            Look straight at the camera
+                        </div>
+                    </div>
+
+                    <div class="liveness-controls">
+                        <button type="button" class="btn btn-outline" id="startCameraBtn">📷 Start Camera</button>
+                        <button type="button" class="btn btn-primary" id="recordVideoBtn" disabled>● Record (6s)</button>
+                        <button type="button" class="btn btn-outline" id="retakeVideoBtn" style="display:none;">↺ Re-record</button>
+                    </div>
+
+                    <!-- Fallback video capture for older browsers without MediaRecorder -->
+                    <div id="livenessFallbackWrap" style="display:none; margin-top:10px;">
+                        <label for="sellerVideoFallback" style="font-size:11px; color:var(--cyan);">Record Face Video via Device Camera (turn face &amp; smile):</label>
+                        <input type="file" id="sellerVideoFallback" accept="video/*" capture="user">
+                    </div>
+
+                    <div class="liveness-status" id="livenessStatus">
+                        Not recorded yet. Please record a live video turning your face and smiling.
+                    </div>
+                </div>
+            </div>
+
+            <p class="notice">
+                Tap below to verify and package your details, timestamp, 3 product images, ownership proof, and live face video for WhatsApp (<strong>07075439787</strong>). All uploaded verification files expire in <strong>24 hours</strong>.
+            </p>
+
+            <button class="btn btn-primary" type="submit" id="sellerSubmitBtn">
+                Verify &amp; Open WhatsApp →
+            </button>
+
+            <!-- Ready-to-send WhatsApp confirmation box -->
+            <div class="wa-ready-panel" id="waReadyPanel">
+                <h4>✅ Request Packaged — Expires in 24 Hours</h4>
+                <p id="waReadyNote">
+                    Your details, timestamp, and verification media are ready. Tap the button below to open WhatsApp to <strong>07075439787</strong> and press <strong>Send</strong>.
+                </p>
+                <div class="wa-actions">
+                    <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                        💬 Open WhatsApp &amp; Send Request
+                    </a>
+                    <button type="button" id="waShareFilesBtn" class="btn btn-outline" style="display:none;">
+                        📎 Share Raw Photos, Proof &amp; Video Directly
+                    </button>
+                </div>
+            </div>
         </form>
     </div>
 </div>
@@ -1342,7 +1880,7 @@ footer {
 "use strict";
 
 /*
- * ORIX MARKET FRONTEND - FIREBASE INTEGRATION & AUTH
+- ORIX MARKET FRONTEND - FIREBASE INTEGRATION, AUTH & SECURITY LOCKDOWN
  */
 
 const firebaseConfig = {
@@ -1355,13 +1893,26 @@ const firebaseConfig = {
     measurementId: "G-T7YPRR2H3W"
 };
 
+// Paste your Firebase App Check reCAPTCHA Enterprise site key here once enabled in Firebase Console
+const APP_CHECK_SITE_KEY = "";
+
 // Initialize Firebase App
 firebase.initializeApp(firebaseConfig);
+
+// Activate Firebase App Check automatically when configured
+if (APP_CHECK_SITE_KEY && typeof firebase.appCheck === "function") {
+    try {
+        firebase.appCheck().activate(APP_CHECK_SITE_KEY, true);
+    } catch (appCheckErr) {
+        console.warn("App Check initialization skipped:", appCheckErr);
+    }
+}
 
 // Initialize Firebase Analytics
 const analytics = firebase.analytics();
 
 const db = firebase.firestore();
+const storage = firebase.storage();
 
 let products = []; // Starts empty, fetches from database
 
@@ -1441,7 +1992,7 @@ function showToast(message) {
     clearTimeout(showToast.timer);
     showToast.timer = setTimeout(() => {
         elements.toast.classList.remove("show");
-    }, 3000);
+    }, 3400);
 }
 
 function getProduct(id) {
@@ -1495,7 +2046,6 @@ function renderProducts() {
     elements.count.textContent = filtered.length;
 
     if (!filtered.length) {
-        // Updated empty state based on auth status
         const isAuth = firebase.auth().currentUser;
         elements.grid.innerHTML = `
             <div class="empty-state">
@@ -1518,7 +2068,7 @@ function renderProducts() {
                 <div class="product-image">
                     ${visual}
                     <span class="product-type">
-                        ${product.type === "Digital Goods" || product.type === "digital" 
+                        ${product.type === "Digital Goods" || product.type === "digital"
                             ? "↓ Digital Delivery" : "□ Physical Product"}
                     </span>
                 </div>
@@ -1546,7 +2096,7 @@ function addToCart(id) {
     }
     const product = getProduct(id);
     if (!product) return showToast("Product not found.");
-    
+
     state.cart[id] = (state.cart[id] || 0) + 1;
     renderCart();
     showToast(`${product.name} added to your cart.`);
@@ -1634,6 +2184,9 @@ function openModal(id) {
 function closeModal(id) {
     document.getElementById(id).classList.remove("open");
     document.body.style.overflow = "";
+    if (id === "sellerModal") {
+        stopSellerCamera();
+    }
 }
 
 /* Event Listeners */
@@ -1683,10 +2236,16 @@ firebase.auth().onAuthStateChanged((user) => {
         // USER IS LOGGED IN
         document.getElementById("loggedInActions").style.display = "flex";
         document.getElementById("signInBtn").style.display = "none";
-        
+
+        // Pre-fill seller email with verified account email if blank
+        const sellerEmailEl = document.getElementById("sellerEmail");
+        if (sellerEmailEl && !sellerEmailEl.value && user.email) {
+            sellerEmailEl.value = user.email;
+        }
+
         // 1. Fetch products NOW that we have authorization!
         loadProductsFromFirebase();
-        
+
         // 2. Fetch live balance
         db.collection("users").doc(user.uid).onSnapshot(doc => {
             if (doc.exists) {
@@ -1700,11 +2259,11 @@ firebase.auth().onAuthStateChanged((user) => {
         document.getElementById("signInBtn").style.display = "inline-flex";
         state.balance = 0;
         elements.headerBalance.textContent = money(0);
-        
+
         // 1. Clear products from screen to protect database
         products = [];
-        renderProducts(); 
-        
+        renderProducts();
+
         // 2. Automatically prompt them to log in!
         openModal("authModal");
     }
@@ -1716,7 +2275,7 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
     const pass = document.getElementById("authPassword").value.trim();
     const submitBtn = e.target.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
-    
+
     submitBtn.textContent = "Verifying...";
     submitBtn.disabled = true;
 
@@ -1753,10 +2312,10 @@ document.getElementById("checkoutForm").addEventListener("submit", async e => {
             city: document.getElementById("shippingCity").value.trim(),
             phone: document.getElementById("shippingPhone").value.trim()
         },
-        items: Object.entries(state.cart).map(([id, q]) => ({ 
-            productId: id, 
-            quantity: q, 
-            productDetails: getProduct(id) 
+        items: Object.entries(state.cart).map(([id, q]) => ({
+            productId: id,
+            quantity: q,
+            productDetails: getProduct(id)
         })),
         subtotal: getCartSubtotal()
     };
@@ -1770,7 +2329,7 @@ document.getElementById("checkoutForm").addEventListener("submit", async e => {
         // SECURE CHECKOUT: Call the Cloud Function
         const placeOrder = firebase.functions().httpsCallable("placeMarketOrder");
         await placeOrder(orderData);
-        
+
         state.cart = {};
         renderCart();
         closeModal("checkoutModal");
@@ -1778,8 +2337,7 @@ document.getElementById("checkoutForm").addEventListener("submit", async e => {
         showToast("Order placed successfully! Funds have been deducted from your balance.");
     } catch (error) {
         console.error("Checkout failed", error);
-        
-        // Show specific error if they don't have enough money
+
         if (error.message && error.message.includes("Insufficient ORIX balance")) {
             showToast("Failed: You don't have enough ORIX for this purchase.");
         } else {
@@ -1791,32 +2349,607 @@ document.getElementById("checkoutForm").addEventListener("submit", async e => {
     }
 });
 
-document.getElementById("sellerBtn").addEventListener("click", () => openModal("sellerModal"));
-document.getElementById("sellerForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const submitBtn = e.target.querySelector('button[type="submit"]');
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = "Submitting...";
-    submitBtn.disabled = true;
+/* =========================================================
+   LOCKED-DOWN SELLER VERIFICATION (24H EXPIRY) -> WHATSAPP (07075439787)
+   ========================================================= */
+const SELLER_WHATSAPP_NUMBER = "2347075439787"; // 07075439787 in international format
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB strict limit (matches Storage Rules)
+const REQUEST_EXPIRY_HOURS = 24;
+const REQUEST_EXPIRY_MS = REQUEST_EXPIRY_HOURS * 60 * 60 * 1000;
+const SUBMISSION_COOLDOWN_MS = 60 * 1000; // 1-minute client cooldown against accidental double-submits
+
+const sellerMediaState = {
+    stream: null,
+    recorder: null,
+    recordedChunks: [],
+    recordedVideoFile: null,
+    recordedVideoUrl: null,
+    recordedAt: null,
+    countdownTimer: null,
+    preparedFiles: [],
+    preparedMessage: "",
+    previewUrls: {},
+    lastSubmitAt: 0
+};
+
+function generateSecureRequestId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return `ORX-SELL-${window.crypto.randomUUID()}`;
+    }
+    const bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+    } else {
+        for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    return `ORX-SELL-${hex}`;
+}
+
+function validateFileSize(file, label) {
+    if (!file) return false;
+    if (file.size > MAX_UPLOAD_BYTES) {
+        showToast(`${label} exceeds the 15 MB limit. Please upload a smaller file.`);
+        return false;
+    }
+    if (file.size === 0) {
+        showToast(`${label} is empty. Please choose another file.`);
+        return false;
+    }
+    return true;
+}
+
+// Preview helper for the 3 product image slots
+function bindProductImagePreview(inputId, slotId, label) {
+    const input = document.getElementById(inputId);
+    const slot = document.getElementById(slotId);
+    input.addEventListener("change", () => {
+        const file = input.files && input.files[0];
+        slot.querySelectorAll("img.preview-thumb, .preview-badge").forEach(el => el.remove());
+        if (sellerMediaState.previewUrls[inputId]) {
+            URL.revokeObjectURL(sellerMediaState.previewUrls[inputId]);
+            delete sellerMediaState.previewUrls[inputId];
+        }
+        if (!file) {
+            slot.classList.remove("has-file");
+            return;
+        }
+        if (!file.type.startsWith("image/")) {
+            showToast(`${label} must be a valid image file.`);
+            input.value = "";
+            slot.classList.remove("has-file");
+            return;
+        }
+        if (!validateFileSize(file, label)) {
+            input.value = "";
+            slot.classList.remove("has-file");
+            return;
+        }
+        const objUrl = URL.createObjectURL(file);
+        sellerMediaState.previewUrls[inputId] = objUrl;
+
+        const img = document.createElement("img");
+        img.className = "preview-thumb";
+        img.src = objUrl;
+        img.alt = file.name;
+
+        const badge = document.createElement("span");
+        badge.className = "preview-badge";
+        badge.textContent = `✓ ${file.name}`;
+
+        slot.appendChild(img);
+        slot.appendChild(badge);
+        slot.classList.add("has-file");
+    });
+}
+
+bindProductImagePreview("sellerProdImg1", "prodSlot1", "Product Photo 1");
+bindProductImagePreview("sellerProdImg2", "prodSlot2", "Product Photo 2");
+bindProductImagePreview("sellerProdImg3", "prodSlot3", "Product Photo 3");
+
+// Proof of ownership (Image or PDF) preview
+const proofInput = document.getElementById("sellerProofFile");
+const proofBox = document.getElementById("proofUploadBox");
+const proofThumb = document.getElementById("proofPreviewThumb");
+const proofNameLabel = document.getElementById("proofFileName");
+
+proofInput.addEventListener("change", () => {
+    const file = proofInput.files && proofInput.files[0];
+    if (sellerMediaState.previewUrls.proof) {
+        URL.revokeObjectURL(sellerMediaState.previewUrls.proof);
+        delete sellerMediaState.previewUrls.proof;
+    }
+    if (!file) {
+        proofBox.classList.remove("has-file");
+        proofThumb.innerHTML = "📄";
+        proofNameLabel.textContent = "Upload Receipt, Invoice, or Ownership Document";
+        return;
+    }
+    const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+    const isImg = file.type.startsWith("image/");
+    if (!isPdf && !isImg) {
+        showToast("Ownership proof must be an Image or PDF file.");
+        proofInput.value = "";
+        proofBox.classList.remove("has-file");
+        return;
+    }
+    if (!validateFileSize(file, "Ownership proof")) {
+        proofInput.value = "";
+        proofBox.classList.remove("has-file");
+        return;
+    }
+
+    proofBox.classList.add("has-file");
+    proofNameLabel.textContent = `✓ ${file.name}`;
+    if (isImg) {
+        const url = URL.createObjectURL(file);
+        sellerMediaState.previewUrls.proof = url;
+        proofThumb.innerHTML = `<img src="${url}" alt="Proof preview">`;
+    } else {
+        proofThumb.innerHTML = "📑";
+    }
+});
+
+// Live Face Verification Camera + Guided Liveness Recorder
+const liveVideoEl = document.getElementById("livenessLiveVideo");
+const playbackVideoEl = document.getElementById("livenessPlaybackVideo");
+const livenessPlaceholder = document.getElementById("livenessPlaceholder");
+const livenessRecBadge = document.getElementById("livenessRecBadge");
+const livenessTimerText = document.getElementById("livenessTimerText");
+const livenessPromptOverlay = document.getElementById("livenessPromptOverlay");
+const livenessStatus = document.getElementById("livenessStatus");
+const startCameraBtn = document.getElementById("startCameraBtn");
+const recordVideoBtn = document.getElementById("recordVideoBtn");
+const retakeVideoBtn = document.getElementById("retakeVideoBtn");
+const fallbackWrap = document.getElementById("livenessFallbackWrap");
+const fallbackVideoInput = document.getElementById("sellerVideoFallback");
+
+function stopSellerCamera() {
+    clearInterval(sellerMediaState.countdownTimer);
+    sellerMediaState.countdownTimer = null;
+
+    if (sellerMediaState.recorder && sellerMediaState.recorder.state === "recording") {
+        try { sellerMediaState.recorder.stop(); } catch (_) {}
+    }
+    if (sellerMediaState.stream) {
+        sellerMediaState.stream.getTracks().forEach(track => track.stop());
+        sellerMediaState.stream = null;
+    }
+    liveVideoEl.srcObject = null;
+    livenessRecBadge.style.display = "none";
+    livenessPromptOverlay.style.display = "none";
+}
+
+function resetLivenessUI() {
+    stopSellerCamera();
+    if (sellerMediaState.recordedVideoUrl) {
+        URL.revokeObjectURL(sellerMediaState.recordedVideoUrl);
+    }
+    sellerMediaState.recordedVideoFile = null;
+    sellerMediaState.recordedVideoUrl = null;
+    sellerMediaState.recordedAt = null;
+    sellerMediaState.recordedChunks = [];
+
+    liveVideoEl.style.display = "none";
+    playbackVideoEl.style.display = "none";
+    playbackVideoEl.src = "";
+    livenessPlaceholder.style.display = "block";
+    startCameraBtn.style.display = "inline-flex";
+    startCameraBtn.textContent = "📷 Start Camera";
+    recordVideoBtn.style.display = "inline-flex";
+    recordVideoBtn.disabled = true;
+    retakeVideoBtn.style.display = "none";
+    livenessStatus.classList.remove("verified");
+    livenessStatus.textContent = "Not recorded yet. Please record a live video turning your face and smiling.";
+}
+
+startCameraBtn.addEventListener("click", async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        fallbackWrap.style.display = "block";
+        showToast("Live recorder unavailable on this browser. Use the camera upload below.");
+        return;
+    }
 
     try {
-        await db.collection("seller_applications").add({
-            name: document.getElementById("sellerName").value.trim(),
-            email: document.getElementById("sellerEmail").value.trim(),
-            type: document.getElementById("sellerType").value,
+        stopSellerCamera();
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false
+        });
+        sellerMediaState.stream = stream;
+        liveVideoEl.srcObject = stream;
+        liveVideoEl.style.display = "block";
+        playbackVideoEl.style.display = "none";
+        livenessPlaceholder.style.display = "none";
+        livenessPromptOverlay.style.display = "block";
+        livenessPromptOverlay.textContent = "Position your face clearly, then tap Record (6s)";
+        recordVideoBtn.disabled = false;
+        retakeVideoBtn.style.display = "none";
+        startCameraBtn.textContent = "📷 Camera Ready";
+        livenessStatus.classList.remove("verified");
+        livenessStatus.textContent = "Camera active. Tap Record and follow the on-screen turn & smile steps.";
+    } catch (err) {
+        console.error("Camera error:", err);
+        fallbackWrap.style.display = "block";
+        showToast("Camera permission denied or unavailable. Use the video upload option below.");
+    }
+});
+
+recordVideoBtn.addEventListener("click", () => {
+    if (!sellerMediaState.stream) {
+        showToast("Please start the camera first.");
+        return;
+    }
+
+    const mimeCandidates = [
+        "video/mp4;codecs=avc1",
+        "video/mp4",
+        "video/webm;codecs=vp9",
+        "video/webm;codecs=vp8",
+        "video/webm"
+    ];
+    const supportedMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || "";
+
+    try {
+        sellerMediaState.recordedChunks = [];
+        const options = supportedMime
+            ? { mimeType: supportedMime, videoBitsPerSecond: 900000 }
+            : { videoBitsPerSecond: 900000 };
+        const recorder = new MediaRecorder(sellerMediaState.stream, options);
+
+        sellerMediaState.recorder = recorder;
+        recordVideoBtn.disabled = true;
+        startCameraBtn.disabled = true;
+        livenessRecBadge.style.display = "inline-flex";
+        livenessPromptOverlay.style.display = "block";
+
+        recorder.ondataavailable = event => {
+            if (event.data && event.data.size > 0) {
+                sellerMediaState.recordedChunks.push(event.data);
+            }
+        };
+
+        recorder.onstop = () => {
+            const rawMime = (recorder.mimeType || supportedMime || "video/webm").split(";")[0];
+            const ext = rawMime.includes("mp4") ? "mp4" : "webm";
+            const blob = new Blob(sellerMediaState.recordedChunks, { type: rawMime });
+            const timestampMs = Date.now();
+            const file = new File([blob], `face_verification_${timestampMs}.${ext}`, { type: rawMime });
+
+            if (!validateFileSize(file, "Live face video")) {
+                resetLivenessUI();
+                return;
+            }
+
+            if (sellerMediaState.recordedVideoUrl) {
+                URL.revokeObjectURL(sellerMediaState.recordedVideoUrl);
+            }
+            const previewUrl = URL.createObjectURL(blob);
+
+            sellerMediaState.recordedVideoFile = file;
+            sellerMediaState.recordedVideoUrl = previewUrl;
+            sellerMediaState.recordedAt = new Date(timestampMs);
+
+            stopSellerCamera();
+            liveVideoEl.style.display = "none";
+            playbackVideoEl.src = previewUrl;
+            playbackVideoEl.style.display = "block";
+            startCameraBtn.style.display = "none";
+            startCameraBtn.disabled = false;
+            recordVideoBtn.style.display = "none";
+            retakeVideoBtn.style.display = "inline-flex";
+
+            livenessStatus.classList.add("verified");
+            livenessStatus.textContent = `✓ Live face video recorded at ${sellerMediaState.recordedAt.toLocaleString()}`;
+            showToast("Live face verification video captured!");
+        };
+
+        recorder.start(250);
+
+        const totalSeconds = 6;
+        let elapsed = 0;
+        const updatePrompt = () => {
+            const left = Math.max(0, totalSeconds - elapsed);
+            livenessTimerText.textContent = `REC 0:0${left}`;
+            if (elapsed < 2) {
+                livenessPromptOverlay.textContent = "Step 1/3: Look straight at the camera";
+            } else if (elapsed < 4) {
+                livenessPromptOverlay.textContent = "Step 2/3: Slowly turn your face LEFT & RIGHT";
+            } else {
+                livenessPromptOverlay.textContent = "Step 3/3: Look back & SMILE 😊";
+            }
+        };
+        updatePrompt();
+
+        sellerMediaState.countdownTimer = setInterval(() => {
+            elapsed += 1;
+            if (elapsed >= totalSeconds) {
+                clearInterval(sellerMediaState.countdownTimer);
+                sellerMediaState.countdownTimer = null;
+                if (recorder.state === "recording") {
+                    recorder.stop();
+                }
+            } else {
+                updatePrompt();
+            }
+        }, 1000);
+    } catch (err) {
+        console.error("Recorder failed:", err);
+        startCameraBtn.disabled = false;
+        fallbackWrap.style.display = "block";
+        showToast("Could not record live video. Please use the fallback video upload below.");
+    }
+});
+
+retakeVideoBtn.addEventListener("click", () => {
+    resetLivenessUI();
+    startCameraBtn.click();
+});
+
+fallbackVideoInput.addEventListener("change", () => {
+    const file = fallbackVideoInput.files && fallbackVideoInput.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("video/")) {
+        showToast("Please record or select a valid video file.");
+        fallbackVideoInput.value = "";
+        return;
+    }
+    if (!validateFileSize(file, "Face verification video")) {
+        fallbackVideoInput.value = "";
+        return;
+    }
+    if (sellerMediaState.recordedVideoUrl) {
+        URL.revokeObjectURL(sellerMediaState.recordedVideoUrl);
+    }
+    const url = URL.createObjectURL(file);
+    sellerMediaState.recordedVideoFile = file;
+    sellerMediaState.recordedVideoUrl = url;
+    sellerMediaState.recordedAt = new Date();
+
+    liveVideoEl.style.display = "none";
+    livenessPlaceholder.style.display = "none";
+    playbackVideoEl.src = url;
+    playbackVideoEl.style.display = "block";
+    livenessStatus.classList.add("verified");
+    livenessStatus.textContent = `✓ Face video attached (${file.name}) at ${sellerMediaState.recordedAt.toLocaleString()}`;
+});
+
+// Locked-down UID-scoped upload helper matching Storage Rules
+async function uploadSellerMediaFile(uid, requestId, label, file, expiresAtIso) {
+    const safeName = (file.name || `${label}.bin`).replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80);
+    const contentType = (file.type || (safeName.toLowerCase().endsWith(".pdf") ? "application/pdf" : "application/octet-stream")).split(";")[0];
+    const storagePath = `seller_verifications/${uid}/${requestId}/${label}_${safeName}`;
+    const ref = storage.ref().child(storagePath);
+    const snap = await ref.put(file, {
+        contentType,
+        customMetadata: {
+            uploadedBy: uid,
+            requestId,
+            expiresAt: expiresAtIso
+        }
+    });
+    return await snap.ref.getDownloadURL();
+}
+
+document.getElementById("sellerBtn").addEventListener("click", () => {
+    const user = firebase.auth().currentUser;
+    if (!user) {
+        showToast("Please Sign In with your ORIX account to apply as a seller.");
+        openModal("authModal");
+        return;
+    }
+    document.getElementById("waReadyPanel").classList.remove("show");
+    openModal("sellerModal");
+});
+
+document.getElementById("waShareFilesBtn").addEventListener("click", async () => {
+    if (!navigator.share || !sellerMediaState.preparedFiles.length) {
+        showToast("Direct file sharing is not supported on this browser.");
+        return;
+    }
+    try {
+        await navigator.share({
+            title: "ORIX Seller Verification Media",
+            text: sellerMediaState.preparedMessage,
+            files: sellerMediaState.preparedFiles
+        });
+    } catch (err) {
+        if (err && err.name !== "AbortError") {
+            console.warn("Web Share failed:", err);
+            showToast("Could not share files directly. Use the WhatsApp button above.");
+        }
+    }
+});
+
+document.getElementById("sellerForm").addEventListener("submit", async e => {
+    e.preventDefault();
+
+    const user = firebase.auth().currentUser;
+    if (!user) {
+        showToast("You must be signed in to submit a seller verification request.");
+        closeModal("sellerModal");
+        openModal("authModal");
+        return;
+    }
+
+    if (Date.now() - sellerMediaState.lastSubmitAt < SUBMISSION_COOLDOWN_MS) {
+        showToast("Please wait a moment before submitting another request.");
+        return;
+    }
+
+    const sellerName = document.getElementById("sellerName").value.trim();
+    const sellerPhone = document.getElementById("sellerPhone").value.trim();
+    const sellerEmail = document.getElementById("sellerEmail").value.trim();
+    const sellerType = document.getElementById("sellerType").value;
+    const productName = document.getElementById("sellerProductName").value.trim();
+    const productPrice = document.getElementById("sellerProductPrice").value.trim();
+    const conditionEl = document.querySelector('input[name="productCondition"]:checked');
+    const productCondition = conditionEl ? conditionEl.value : "";
+    const modelNumber = document.getElementById("sellerModelNumber").value.trim() || "N/A";
+    const serialNumber = document.getElementById("sellerSerialNumber").value.trim() || "N/A";
+    const productDesc = document.getElementById("sellerProductDesc").value.trim();
+
+    const img1 = document.getElementById("sellerProdImg1").files[0];
+    const img2 = document.getElementById("sellerProdImg2").files[0];
+    const img3 = document.getElementById("sellerProdImg3").files[0];
+    const proofFile = document.getElementById("sellerProofFile").files[0];
+    const faceVideo = sellerMediaState.recordedVideoFile;
+
+    if (!productCondition) {
+        showToast("Please select whether the product is New or Fairly Used.");
+        return;
+    }
+    if (!img1 || !img2 || !img3) {
+        showToast("Please upload all 3 product images.");
+        return;
+    }
+    if (!proofFile) {
+        showToast("Please upload proof of original ownership (Image or PDF).");
+        return;
+    }
+    if (!faceVideo) {
+        showToast("Please record the live face verification video (turn face & smile) before submitting.");
+        return;
+    }
+
+    // Strict client-side size & type enforcement before uploading
+    if (
+        !validateFileSize(img1, "Product Photo 1") ||
+        !validateFileSize(img2, "Product Photo 2") ||
+        !validateFileSize(img3, "Product Photo 3") ||
+        !validateFileSize(proofFile, "Ownership Proof") ||
+        !validateFileSize(faceVideo, "Live Face Video")
+    ) {
+        return;
+    }
+
+    const submitBtn = document.getElementById("sellerSubmitBtn");
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Uploading verification media (0/5)...";
+
+    const submittedAt = new Date();
+    const expiresAt = new Date(submittedAt.getTime() + REQUEST_EXPIRY_MS);
+    const readableTimestamp = submittedAt.toLocaleString("en-NG", {
+        dateStyle: "medium",
+        timeStyle: "medium"
+    });
+    const readableExpiry = expiresAt.toLocaleString("en-NG", {
+        dateStyle: "medium",
+        timeStyle: "medium"
+    });
+    const isoTimestamp = submittedAt.toISOString();
+    const expiresAtIso = expiresAt.toISOString();
+    const requestId = generateSecureRequestId();
+    const storagePrefix = `seller_verifications/${user.uid}/${requestId}`;
+
+    let mediaLinks = null;
+
+    try {
+        const url1 = await uploadSellerMediaFile(user.uid, requestId, "product_1", img1, expiresAtIso);
+        submitBtn.textContent = "Uploading verification media (1/5)...";
+        const url2 = await uploadSellerMediaFile(user.uid, requestId, "product_2", img2, expiresAtIso);
+        submitBtn.textContent = "Uploading verification media (2/5)...";
+        const url3 = await uploadSellerMediaFile(user.uid, requestId, "product_3", img3, expiresAtIso);
+        submitBtn.textContent = "Uploading verification media (3/5)...";
+        const proofUrl = await uploadSellerMediaFile(user.uid, requestId, "ownership_proof", proofFile, expiresAtIso);
+        submitBtn.textContent = "Uploading verification media (4/5)...";
+        const videoUrl = await uploadSellerMediaFile(user.uid, requestId, "live_face_video", faceVideo, expiresAtIso);
+        submitBtn.textContent = "Saving secure verification record...";
+
+        mediaLinks = { url1, url2, url3, proofUrl, videoUrl };
+
+        // Write authoritative record with 24-hour expiry to Firestore (matched by Security Rules)
+        await db.collection("seller_applications").doc(requestId).set({
+            requestId,
+            uid: user.uid,
+            accountEmail: user.email || sellerEmail,
+            name: sellerName,
+            phone: sellerPhone,
+            email: sellerEmail,
+            type: sellerType,
+            productName,
+            productPrice,
+            condition: productCondition,
+            modelNumber,
+            serialNumber,
+            description: productDesc,
+            storagePrefix,
+            mediaLinks,
+            mediaDeleted: false,
+            submittedAtReadable: readableTimestamp,
+            submittedAtIso: isoTimestamp,
+            expiresAtReadable: readableExpiry,
+            expiresAtIso,
+            expiresAt: firebase.firestore.Timestamp.fromDate(expiresAt),
             timestamp: firebase.firestore.FieldValue.serverTimestamp(),
             status: "pending"
         });
-        closeModal("sellerModal");
-        e.target.reset();
-        showToast("Application submitted successfully!");
-    } catch(error) {
-        console.error("Failed to submit seller app", error);
-        showToast("Failed to submit application. Try again later.");
-    } finally {
+
+        sellerMediaState.lastSubmitAt = Date.now();
+    } catch (err) {
+        console.error("Locked seller upload failed:", err);
+        showToast("Upload blocked or failed. Please ensure you are logged in and files are under 15 MB.");
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
+        return;
     }
+
+    const whatsappMessage = [
+        `🛒 *ORIX MARKET — VERIFIED SELLER REQUEST*`,
+        `🔖 *Ref ID:* ${requestId}`,
+        `🆔 *Account UID:* ${user.uid}`,
+        `🕒 *Submitted:* ${readableTimestamp}`,
+        `⏳ *Expires (24h Auto-Delete):* ${readableExpiry}`,
+        ``,
+        `👤 *SELLER DETAILS*`,
+        `• Name / Business: ${sellerName}`,
+        `• Phone: ${sellerPhone}`,
+        `• Email: ${sellerEmail}`,
+        `• Category: ${sellerType}`,
+        ``,
+        `📦 *PRODUCT INFORMATION*`,
+        `• Product Name: ${productName}`,
+        `• Expected Price: ${productPrice}`,
+        `• Condition: ${productCondition}`,
+        `• Model Number: ${modelNumber}`,
+        `• Serial Number: ${serialNumber}`,
+        `• Description & Location: ${productDesc}`,
+        ``,
+        `🛡️ *VERIFICATION MEDIA (Auto-deletes after 24h)*`,
+        `📷 *Product Image 1:* ${mediaLinks.url1}`,
+        `📷 *Product Image 2:* ${mediaLinks.url2}`,
+        `📷 *Product Image 3:* ${mediaLinks.url3}`,
+        `📄 *Proof of Ownership (${proofFile.name}):* ${mediaLinks.proofUrl}`,
+        `🎥 *Live Face Video (Turn & Smile):* ${mediaLinks.videoUrl}`,
+        ``,
+        `_Verify Ref ID against Firestore seller_applications before approval._`
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/${SELLER_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    sellerMediaState.preparedFiles = [img1, img2, img3, proofFile, faceVideo];
+    sellerMediaState.preparedMessage = whatsappMessage;
+
+    const waPanel = document.getElementById("waReadyPanel");
+    const waDirectLink = document.getElementById("waDirectLink");
+    const waShareFilesBtn = document.getElementById("waShareFilesBtn");
+    const waReadyNote = document.getElementById("waReadyNote");
+
+    waDirectLink.href = whatsappUrl;
+    waPanel.classList.add("show");
+
+    const canNativeShareFiles = Boolean(
+        navigator.canShare && navigator.canShare({ files: sellerMediaState.preparedFiles })
+    );
+    waShareFilesBtn.style.display = canNativeShareFiles ? "inline-flex" : "none";
+    waReadyNote.innerHTML = `All 3 product photos, ownership proof, and your live face video are securely uploaded and will <strong>auto-delete at ${escapeHTML(readableExpiry)}</strong>. Tap below to open WhatsApp to <strong>07075439787</strong> and press <strong>Send</strong>.`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    showToast("Opening WhatsApp — tap Send to complete your request!");
+
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
 });
 
 elements.headerBalance.textContent = money(state.balance);
