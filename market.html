@@ -173,6 +173,34 @@ header {
     border-color: var(--cyan);
 }
 
+.btn-playstore-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(56,232,255,.45);
+    background: rgba(56,232,255,.1);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-playstore-inline:hover {
+    transform: translateY(-2px);
+    background: rgba(56,232,255,.18);
+    border-color: var(--cyan);
+}
+
+.btn-playstore-inline svg {
+    width: 16px;
+    height: 16px;
+    color: var(--cyan);
+    flex-shrink: 0;
+}
+
 .mobile-menu {
     display: none;
     background: none;
@@ -564,7 +592,41 @@ h1,h2,h3 {
 .seller-banner p {
     font-size: 12px;
     color: var(--muted);
-    max-width: 580px;
+    max-width: 600px;
+}
+
+.seller-banner-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 215px;
+    flex-shrink: 0;
+}
+
+.app-promo-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(119,101,255,.38);
+    background: linear-gradient(110deg,rgba(119,101,255,.12),rgba(56,232,255,.08));
+    margin-bottom: 18px;
+}
+
+.app-promo-card p {
+    font-size: 11px;
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.app-promo-card .btn-playstore-inline {
+    white-space: nowrap;
+    width: auto !important;
+    padding: 9px 12px;
+    font-size: 11px;
 }
 
 footer {
@@ -717,7 +779,7 @@ footer {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-size: 12px;
     color: var(--muted);
 }
@@ -732,6 +794,52 @@ footer {
 
 .summary-line.total strong {
     color: var(--cyan);
+}
+
+.orix-conversion-box {
+    margin: 10px 0 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(56,232,255,.25);
+    background: rgba(56,232,255,.06);
+    font-size: 12px;
+}
+
+.orix-conversion-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.orix-conversion-row strong {
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+.orix-rate-meta {
+    margin-top: 5px;
+    font-size: 10px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.balance-warning {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,107,129,.4);
+    background: rgba(255,107,129,.1);
+    color: #ff9eb0;
+    font-size: 11px;
+    line-height: 1.45;
+    display: none;
+}
+
+.balance-warning.show {
+    display: block;
 }
 
 .drawer-footer .btn {
@@ -798,7 +906,7 @@ footer {
     background: rgba(56,232,255,.06);
     font-size: 11px;
     color: var(--text);
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     line-height: 1.55;
 }
 
@@ -897,21 +1005,39 @@ footer {
     gap: 10px;
 }
 
+/* Native gallery file input bound to clickable <label> */
+.gallery-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
 .upload-slot {
     position: relative;
     border: 1px dashed rgba(140,166,255,.35);
     background: #0b1020;
     border-radius: 10px;
-    min-height: 112px;
-    display: flex;
+    min-height: 124px;
+    display: flex !important;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 10px 8px;
+    margin: 0 !important;
     text-align: center;
     cursor: pointer;
     overflow: hidden;
     transition: .2s;
+    user-select: none;
 }
 
 .upload-slot:hover {
@@ -924,15 +1050,11 @@ footer {
     border-color: #25d366;
 }
 
-.upload-slot input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    padding: 0;
+.upload-slot-icon,
+.upload-slot-text,
+.upload-slot img.preview-thumb,
+.upload-slot .preview-badge {
+    pointer-events: none;
 }
 
 .upload-slot-icon {
@@ -944,7 +1066,7 @@ footer {
 .upload-slot-text {
     font-size: 11px;
     color: var(--muted);
-    line-height: 1.3;
+    line-height: 1.35;
 }
 
 .upload-slot img.preview-thumb {
@@ -960,7 +1082,7 @@ footer {
     bottom: 6px;
     left: 6px;
     right: 6px;
-    background: rgba(8,11,24,.86);
+    background: rgba(8,11,24,.88);
     border: 1px solid rgba(37,211,102,.5);
     border-radius: 6px;
     padding: 3px 6px;
@@ -977,11 +1099,13 @@ footer {
     background: #0b1020;
     border-radius: 10px;
     padding: 14px;
-    display: flex;
+    margin: 0 !important;
+    display: flex !important;
     align-items: center;
     gap: 12px;
     cursor: pointer;
     transition: .2s;
+    user-select: none;
 }
 
 .proof-upload-box:hover {
@@ -994,15 +1118,8 @@ footer {
     background: rgba(37,211,102,.06);
 }
 
-.proof-upload-box input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    padding: 0;
+.proof-upload-box > * {
+    pointer-events: none;
 }
 
 .proof-preview-thumb {
@@ -1021,113 +1138,6 @@ footer {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-.liveness-box {
-    border: 1px solid var(--border);
-    background: #0b1020;
-    border-radius: 12px;
-    padding: 14px;
-}
-
-.liveness-video-wrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 10px;
-    overflow: hidden;
-    background: #060914;
-    border: 1px solid rgba(56,232,255,.2);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.liveness-video-wrap video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: none;
-}
-
-.liveness-video-wrap video.mirrored {
-    transform: scaleX(-1);
-}
-
-.liveness-placeholder {
-    text-align: center;
-    padding: 18px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.liveness-prompt-overlay {
-    position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    background: rgba(8,11,24,.88);
-    border: 1px solid rgba(56,232,255,.5);
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--cyan);
-    text-align: center;
-    display: none;
-}
-
-.liveness-rec-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: rgba(220, 38, 38, 0.92);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .8px;
-    display: none;
-    align-items: center;
-    gap: 6px;
-}
-
-.liveness-rec-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #fff;
-    animation: recBlink 1s infinite;
-}
-
-@keyframes recBlink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
-}
-
-.liveness-controls {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.liveness-controls .btn {
-    flex: 1;
-    width: auto;
-    min-width: 130px;
-}
-
-.liveness-status {
-    margin-top: 8px;
-    font-size: 11px;
-    color: var(--muted);
-}
-
-.liveness-status.verified {
-    color: #25d366;
-    font-weight: 700;
 }
 
 .wa-ready-panel {
@@ -1180,11 +1190,30 @@ footer {
     margin: 20px 0;
 }
 
-.checkout-total div {
+.checkout-total .checkout-line {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
     font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.checkout-total .checkout-line.orix-highlight {
+    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.checkout-total .checkout-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
 }
 
 .checkout-total strong {
@@ -1360,6 +1389,19 @@ footer {
         align-items: flex-start;
     }
 
+    .seller-banner-actions {
+        width: 100%;
+    }
+
+    .app-promo-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .app-promo-card .btn-playstore-inline {
+        width: 100% !important;
+    }
+
     .footer-inner {
         flex-direction: column;
     }
@@ -1373,7 +1415,7 @@ footer {
     }
 
     .upload-slot {
-        min-height: 92px;
+        min-height: 96px;
     }
 }
 
@@ -1518,7 +1560,7 @@ footer {
             <div>
                 <div class="eyebrow">THE MARKETPLACE</div>
                 <h2>Discover <span class="gradient-text">Products.</span></h2>
-                <p>Find something you love and pay with ORIX.</p>
+                <p>Find something you love — all prices listed in US Dollars ($).</p>
             </div>
 
             <div style="font-size:12px;color:var(--muted)">
@@ -1556,17 +1598,30 @@ footer {
 
         <div class="seller-banner" id="sell">
             <div>
-                <h3>Have Something to Sell?</h3>
+                <h3>Have Products or Services to Sell?</h3>
                 <p>
-                    Bring your products to ORIX Market. Build your storefront,
-                    reach potential customers, and accept ORIX token payments
-                    once seller onboarding and marketplace payments are enabled.
+                    Bring your products to ORIX Market and accept ORIX token payments.
+                    <strong>Want to sell your services too?</strong> Download the
+                    <strong>ORIX REVOLUTION</strong> app on Google Play to create your account,
+                    promote your services to active community members, and earn ORIX daily.
                 </p>
             </div>
 
-            <button class="btn btn-primary" id="sellerBtn">
-                Become a Seller →
-            </button>
+            <div class="seller-banner-actions">
+                <button class="btn btn-primary" id="sellerBtn">
+                    Become a Seller →
+                </button>
+                <a href="https://play.google.com/store/apps/details?id=com.dex.orix"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-playstore-inline"
+                   aria-label="Download ORIX REVOLUTION on Google Play">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zm11.244 11.244l2.752 2.752-11.67 6.625 8.918-9.377zm3.884-2.18l2.517 1.428c.995.565.995 1.823 0 2.388l-2.517 1.428-3.035-3.035 3.035-2.209zM5.935 1.565l11.67 6.625-2.752 2.752-8.918-9.377z"/>
+                    </svg>
+                    <span>Get ORIX App (Sell Services)</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>
@@ -1592,16 +1647,29 @@ footer {
     <div class="drawer-footer">
         <div class="summary-line">
             <span>Items subtotal</span>
-            <span id="cartSubtotal">0 ORIX</span>
+            <span id="cartSubtotal">$0.00</span>
         </div>
         <div class="summary-line">
             <span>Shipping</span>
             <span id="shippingCost">Calculated at checkout</span>
         </div>
         <div class="summary-line total">
-            <span>Subtotal</span>
-            <strong id="cartTotal">0 ORIX</strong>
+            <span>Subtotal (USD)</span>
+            <strong id="cartTotal">$0.00</strong>
         </div>
+
+        <div class="orix-conversion-box">
+            <div class="orix-conversion-row">
+                <span>Live ORIX Equivalent</span>
+                <strong id="cartOrixTotal">0 ORIX</strong>
+            </div>
+            <div class="orix-rate-meta">
+                <span id="cartLiveRate">Rate: Loading...</span>
+                <span id="cartUserBalance">Balance: 0 ORIX</span>
+            </div>
+            <div class="balance-warning" id="cartBalanceWarning"></div>
+        </div>
+
         <p class="notice">
             Final shipping charges, payment verification, and any applicable
             fees must be confirmed before an order is submitted.
@@ -1646,7 +1714,7 @@ footer {
             <h2 id="checkoutTitle">Checkout</h2>
             <button class="close-btn" data-close-modal="checkoutModal" aria-label="Close checkout">×</button>
         </div>
-        <p class="modal-description">Review your order and provide the information needed for delivery.</p>
+        <p class="modal-description">Review your order, live ORIX conversion, and delivery details before completing your order.</p>
         <form id="checkoutForm">
             <div class="form-group">
                 <label for="customerName">Full name</label>
@@ -1671,14 +1739,23 @@ footer {
                 </div>
             </div>
             <div class="checkout-total">
-                <div>
-                    <span>Products subtotal</span>
-                    <strong id="checkoutSubtotal">0 ORIX</strong>
+                <div class="checkout-line">
+                    <span>Products subtotal (USD)</span>
+                    <strong id="checkoutSubtotal">$0.00</strong>
                 </div>
-                <p class="notice">Physical product shipping charges are not included until the shipping rate is confirmed.</p>
+                <div class="checkout-line orix-highlight">
+                    <span>ORIX to be deducted</span>
+                    <strong id="checkoutOrixTotal">0 ORIX</strong>
+                </div>
+                <div class="checkout-meta">
+                    <span id="checkoutLiveRate">Live rate: Loading...</span>
+                    <span id="checkoutUserBalance">Your balance: 0 ORIX</span>
+                </div>
+                <div class="balance-warning" id="checkoutBalanceWarning"></div>
+                <p class="notice" style="margin-bottom:0;">Physical product shipping charges are not included until the shipping rate is confirmed.</p>
             </div>
             <p class="notice">Order details will be sent directly to the marketplace admin for processing and fulfillment.</p>
-            <button class="btn btn-primary" type="submit">Complete Order</button>
+            <button class="btn btn-primary" type="submit" id="completeOrderBtn">Complete Order</button>
         </form>
     </div>
 </div>
@@ -1691,12 +1768,27 @@ footer {
             <button class="close-btn" data-close-modal="sellerModal" aria-label="Close seller form">×</button>
         </div>
         <p class="modal-description">
-            Complete product verification below. Your details, media, live face check, and timestamp will be packaged securely for WhatsApp submission to ORIX Admin (<strong>MARKET ADMINISTRATOR</strong>).
+            Complete product verification below. Your details, 3 product images, ownership proof, and timestamp will be packaged securely for WhatsApp submission to ORIX Admin (<strong>MARKET ADMINISTRATOR</strong>).
         </p>
 
         <div class="security-pill">
             <span>🛡️</span>
-            <span><strong>24-Hour Privacy Lock:</strong> Sign-in is required. Uploaded product photos, ownership proof, and your live face verification video are isolated to your account and <strong>automatically expire and permanently delete after 24 hours</strong>. Max 15 MB per file.</span>
+            <span><strong>24-Hour Privacy Lock:</strong> Sign-in is required. Uploaded product photos and ownership proof are isolated to your account and <strong>automatically expire and permanently delete after 24 hours</strong>. Max <strong>2 MB</strong> per file.</span>
+        </div>
+
+        <div class="app-promo-card">
+            <p>
+                <strong>Offering Services Too?</strong> Download the <strong>ORIX REVOLUTION</strong> app on Google Play to promote your services, reach more buyers, and manage your ORIX earnings directly from your phone.
+            </p>
+            <a href="https://play.google.com/store/apps/details?id=com.dex.orix"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-playstore-inline">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.149c0-.517.224-.998.609-1.335zm11.244 11.244l2.752 2.752-11.67 6.625 8.918-9.377zm3.884-2.18l2.517 1.428c.995.565.995 1.823 0 2.388l-2.517 1.428-3.035-3.035 3.035-2.209zM5.935 1.565l11.67 6.625-2.752 2.752-8.918-9.377z"/>
+                </svg>
+                <span>Google Play</span>
+            </a>
         </div>
 
         <form id="sellerForm">
@@ -1737,8 +1829,8 @@ footer {
                     <input id="sellerProductName" required maxlength="150" placeholder="e.g. iPhone 13 Pro / HP EliteBook">
                 </div>
                 <div class="form-group">
-                    <label for="sellerProductPrice">Expected price (ORIX or NGN) *</label>
-                    <input id="sellerProductPrice" required maxlength="60" placeholder="e.g. 50,000 ORIX">
+                    <label for="sellerProductPrice">Expected price (USD $) *</label>
+                    <input id="sellerProductPrice" type="number" step="0.01" min="0.01" required placeholder="e.g. 120.00">
                 </div>
             </div>
 
@@ -1772,83 +1864,43 @@ footer {
                 <textarea id="sellerProductDesc" required maxlength="500" placeholder="Briefly describe the product, specs, and your pickup/delivery location..."></textarea>
             </div>
 
-            <!-- 3. Product Images (3 Required) -->
-            <div class="seller-section-title">3 Product Images (Required • Max 15 MB each)</div>
+            <!-- 3. Product Images (3 Required - Opens Device Gallery) -->
+            <div class="seller-section-title">3 Product Images (Required • Max 2 MB each)</div>
             <div class="form-group">
                 <div class="upload-grid-3">
-                    <div class="upload-slot" id="prodSlot1">
-                        <input type="file" id="sellerProdImg1" accept="image/*" required>
-                        <span class="upload-slot-icon">📷</span>
-                        <span class="upload-slot-text">Product Photo 1<br><small>(Front view)</small></span>
-                    </div>
-                    <div class="upload-slot" id="prodSlot2">
-                        <input type="file" id="sellerProdImg2" accept="image/*" required>
-                        <span class="upload-slot-icon">📷</span>
-                        <span class="upload-slot-text">Product Photo 2<br><small>(Back / Side)</small></span>
-                    </div>
-                    <div class="upload-slot" id="prodSlot3">
-                        <input type="file" id="sellerProdImg3" accept="image/*" required>
-                        <span class="upload-slot-icon">📷</span>
-                        <span class="upload-slot-text">Product Photo 3<br><small>(Label / Close-up)</small></span>
-                    </div>
+                    <label for="sellerProdImg1" class="upload-slot" id="prodSlot1">
+                        <input type="file" id="sellerProdImg1" class="gallery-file-input" accept="image/*" required>
+                        <span class="upload-slot-icon">🖼️</span>
+                        <span class="upload-slot-text">Product Photo 1<br><small>Tap to open gallery</small></span>
+                    </label>
+                    <label for="sellerProdImg2" class="upload-slot" id="prodSlot2">
+                        <input type="file" id="sellerProdImg2" class="gallery-file-input" accept="image/*" required>
+                        <span class="upload-slot-icon">🖼️</span>
+                        <span class="upload-slot-text">Product Photo 2<br><small>Tap to open gallery</small></span>
+                    </label>
+                    <label for="sellerProdImg3" class="upload-slot" id="prodSlot3">
+                        <input type="file" id="sellerProdImg3" class="gallery-file-input" accept="image/*" required>
+                        <span class="upload-slot-icon">🖼️</span>
+                        <span class="upload-slot-text">Product Photo 3<br><small>Tap to open gallery</small></span>
+                    </label>
                 </div>
             </div>
 
-            <!-- 4. Proof of Ownership (Image or PDF) -->
-            <div class="seller-section-title">Proof of Original Ownership (Image or PDF • Max 15 MB) *</div>
+            <!-- 4. Proof of Ownership (Image or PDF - Opens Device Gallery / Files) -->
+            <div class="seller-section-title">Proof of Original Ownership (Image or PDF • Max 2 MB) *</div>
             <div class="form-group">
-                <div class="proof-upload-box" id="proofUploadBox">
-                    <input type="file" id="sellerProofFile" accept="image/*,application/pdf,.pdf" required>
+                <label for="sellerProofFile" class="proof-upload-box" id="proofUploadBox">
+                    <input type="file" id="sellerProofFile" class="gallery-file-input" accept="image/*,application/pdf,.pdf" required>
                     <div class="proof-preview-thumb" id="proofPreviewThumb">📄</div>
                     <div>
-                        <strong style="font-size:12px; display:block;" id="proofFileName">Upload Receipt, Invoice, or Ownership Document</strong>
-                        <span style="font-size:11px; color:var(--muted);">Accepted: JPG, PNG, WEBP, or PDF file (auto-deletes in 24h)</span>
+                        <strong style="font-size:12px; display:block;" id="proofFileName">Tap to upload Receipt, Invoice, or Ownership Document</strong>
+                        <span style="font-size:11px; color:var(--muted);">Accepted: JPG, PNG, WEBP, or PDF • Max 2 MB (auto-deletes in 24h)</span>
                     </div>
-                </div>
-            </div>
-
-            <!-- 5. Live Face Verification Video -->
-            <div class="seller-section-title">Live Face Verification Video (Required • Max 15 MB)</div>
-            <div class="form-group">
-                <div class="liveness-box">
-                    <div class="liveness-video-wrap">
-                        <video id="livenessLiveVideo" class="mirrored" autoplay playsinline muted></video>
-                        <video id="livenessPlaybackVideo" controls playsinline></video>
-                        <div class="liveness-placeholder" id="livenessPlaceholder">
-                            <div style="font-size:32px; margin-bottom:6px;">🎥</div>
-                            <strong>Live Identity Check</strong><br>
-                            Tap <em>Start Camera</em>, then record a short 6-second video:
-                            look straight, <strong>turn your face left &amp; right</strong>, and <strong>smile</strong>.
-                        </div>
-                        <div class="liveness-rec-badge" id="livenessRecBadge">
-                            <span class="liveness-rec-dot"></span>
-                            <span id="livenessTimerText">REC 0:06</span>
-                        </div>
-                        <div class="liveness-prompt-overlay" id="livenessPromptOverlay">
-                            Look straight at the camera
-                        </div>
-                    </div>
-
-                    <div class="liveness-controls">
-                        <button type="button" class="btn btn-outline" id="startCameraBtn">📷 Start Camera</button>
-                        <button type="button" class="btn btn-primary" id="recordVideoBtn" disabled>● Record (6s)</button>
-                        <button type="button" class="btn btn-outline" id="retakeVideoBtn" style="display:none;">↺ Re-record</button>
-                    </div>
-
-                    <!-- Fallback video capture for older browsers without MediaRecorder -->
-                    <div id="livenessFallbackWrap" style="display:none; margin-top:10px;">
-                        <label for="sellerVideoFallback" style="font-size:11px; color:var(--cyan);">Record Face Video via Device Camera (turn face &amp; smile):</label>
-                        <input type="file" id="sellerVideoFallback" accept="video/*" capture="user">
-                    </div>
-
-                    <div class="liveness-status" id="livenessStatus">
-                        Not recorded yet. Please record a live video turning your face and smiling.
-                    </div>
-                </div>
+                </label>
             </div>
 
             <p class="notice">
-                Tap below to verify and package your details, timestamp, 3 product images, ownership proof, and live face video for WhatsApp (<strong>MARKETING ADMINISTRATOR</strong>). All uploaded verification files expire in <strong>24 hours</strong>.
+                Tap below to verify and package your details, timestamp, 3 product images, and ownership proof for WhatsApp (<strong>MARKET ADMINISTRATOR</strong>). All uploaded verification files expire in <strong>24 hours</strong>.
             </p>
 
             <button class="btn btn-primary" type="submit" id="sellerSubmitBtn">
@@ -1859,14 +1911,14 @@ footer {
             <div class="wa-ready-panel" id="waReadyPanel">
                 <h4>✅ Request Packaged — Expires in 24 Hours</h4>
                 <p id="waReadyNote">
-                    Your details, timestamp, and verification media are ready. Tap the button below to open WhatsApp to <strong>MARKETING ADMINISTRATOR</strong> and press <strong>Send</strong>.
+                    Your details, timestamp, and verification files are ready. Tap the button below to open WhatsApp to <strong>MARKET ADMINISTRATOR</strong> and press <strong>Send</strong>.
                 </p>
                 <div class="wa-actions">
                     <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
                         💬 Open WhatsApp &amp; Send Request
                     </a>
                     <button type="button" id="waShareFilesBtn" class="btn btn-outline" style="display:none;">
-                        📎 Share Raw Photos, Proof &amp; Video Directly
+                        📎 Share Raw Photos &amp; Proof Directly
                     </button>
                 </div>
             </div>
@@ -1880,7 +1932,7 @@ footer {
 "use strict";
 
 /*
-- ORIX MARKET FRONTEND - FIREBASE INTEGRATION, AUTH & SECURITY LOCKDOWN
+- ORIX MARKET FRONTEND - FIREBASE INTEGRATION, AUTH, LIVE ORIX RATE & SECURITY LOCKDOWN
  */
 
 const firebaseConfig = {
@@ -1915,6 +1967,8 @@ const db = firebase.firestore();
 const storage = firebase.storage();
 
 let products = []; // Starts empty, fetches from database
+let unsubscribeUserBalance = null;
+let unsubscribeExchangeRate = null;
 
 // Fetch products from Firebase
 async function loadProductsFromFirebase() {
@@ -1948,6 +2002,7 @@ async function loadProductsFromFirebase() {
             };
         });
         renderProducts(); // Update the UI once loaded
+        renderCart(); // Re-sync cart totals if products refreshed
     } catch (error) {
         console.error("Error loading products:", error);
         showToast("Failed to load products from database. Are you logged in?");
@@ -1959,10 +2014,38 @@ const state = {
     search: "",
     sort: "featured",
     cart: {},
-    balance: 0 // Will update via Firebase Auth automatically
+    balance: 0,      // Live ORIX balance from users/{uid}
+    exchangeRate: 0  // Live orixToUsdtRate from admin_settings/financials (1 ORIX = rate USD)
 };
 
-const money = amount => `${Number(amount).toLocaleString("en-US")} ORIX`;
+// Buyer & seller market prices formatted in US Dollars ($)
+const formatUsd = amount => {
+    const num = Number(amount) || 0;
+    return `$${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+};
+
+// User wallet & conversion totals formatted in ORIX
+const formatOrix = amount => {
+    const num = Number(amount) || 0;
+    const hasFraction = Math.abs(num - Math.round(num)) > 0.0001;
+    return `${num.toLocaleString("en-US", {
+        minimumFractionDigits: hasFraction ? 2 : 0,
+        maximumFractionDigits: 2
+    })} ORIX`;
+};
+
+// Format live exchange rate cleanly without scientific notation
+const formatRateUsd = rate => {
+    if (!Number.isFinite(rate) || rate <= 0) return "Unavailable";
+    return `$${rate.toFixed(8).replace(/\.?0+$/, "")}`;
+};
+
+// Matches backend placeMarketOrder calculation exactly: Math.ceil((usd / rate) * 100) / 100
+function calculateOrixRequired(usdSubtotal) {
+    if (!Number.isFinite(state.exchangeRate) || state.exchangeRate <= 0) return null;
+    if (!Number.isFinite(usdSubtotal) || usdSubtotal <= 0) return 0;
+    return Math.ceil((usdSubtotal / state.exchangeRate) * 100) / 100;
+}
 
 const escapeHTML = value =>
     String(value || "").replace(/[&<>"']/g, character => ({
@@ -1979,7 +2062,15 @@ const elements = {
     cartItems: document.getElementById("cartItems"),
     subtotal: document.getElementById("cartSubtotal"),
     total: document.getElementById("cartTotal"),
+    cartOrixTotal: document.getElementById("cartOrixTotal"),
+    cartLiveRate: document.getElementById("cartLiveRate"),
+    cartUserBalance: document.getElementById("cartUserBalance"),
+    cartBalanceWarning: document.getElementById("cartBalanceWarning"),
     checkoutSubtotal: document.getElementById("checkoutSubtotal"),
+    checkoutOrixTotal: document.getElementById("checkoutOrixTotal"),
+    checkoutLiveRate: document.getElementById("checkoutLiveRate"),
+    checkoutUserBalance: document.getElementById("checkoutUserBalance"),
+    checkoutBalanceWarning: document.getElementById("checkoutBalanceWarning"),
     headerBalance: document.getElementById("headerBalance"),
     shippingCost: document.getElementById("shippingCost"),
     shippingFields: document.getElementById("shippingFields"),
@@ -1992,7 +2083,7 @@ function showToast(message) {
     clearTimeout(showToast.timer);
     showToast.timer = setTimeout(() => {
         elements.toast.classList.remove("show");
-    }, 3400);
+    }, 3600);
 }
 
 function getProduct(id) {
@@ -2004,10 +2095,11 @@ function getCartCount() {
 }
 
 function getCartSubtotal() {
-    return Object.entries(state.cart).reduce((total, [id, quantity]) => {
+    const raw = Object.entries(state.cart).reduce((total, [id, quantity]) => {
         const product = getProduct(id);
-        return total + (product ? (product.price || 0) * quantity : 0);
+        return total + (product ? (Number(product.price) || 0) * quantity : 0);
     }, 0);
+    return Math.round(raw * 100) / 100;
 }
 
 function cartHasPhysicalProducts() {
@@ -2015,6 +2107,43 @@ function cartHasPhysicalProducts() {
         const product = getProduct(id);
         return quantity > 0 && product?.type === "physical";
     });
+}
+
+function updateLiveOrixDisplays() {
+    const subtotalUsd = getCartSubtotal();
+    const orixRequired = calculateOrixRequired(subtotalUsd);
+    const rateLoaded = Number.isFinite(state.exchangeRate) && state.exchangeRate > 0;
+
+    const orixDisplay = !rateLoaded
+        ? (subtotalUsd > 0 ? "Loading rate..." : "0 ORIX")
+        : formatOrix(orixRequired);
+
+    const rateLabel = rateLoaded
+        ? `1 ORIX = ${formatRateUsd(state.exchangeRate)}`
+        : "Rate: Loading...";
+
+    elements.cartOrixTotal.textContent = orixDisplay;
+    elements.cartLiveRate.textContent = rateLabel;
+    elements.cartUserBalance.textContent = `Balance: ${formatOrix(state.balance)}`;
+
+    elements.checkoutOrixTotal.textContent = orixDisplay;
+    elements.checkoutLiveRate.textContent = `Live rate: ${rateLoaded ? `1 ORIX = ${formatRateUsd(state.exchangeRate)}` : "Loading..."}`;
+    elements.checkoutUserBalance.textContent = `Your balance: ${formatOrix(state.balance)}`;
+
+    const isInsufficient = rateLoaded && subtotalUsd > 0 && orixRequired > state.balance;
+    if (isInsufficient) {
+        const shortfall = Math.ceil((orixRequired - state.balance) * 100) / 100;
+        const warnText = `Insufficient ORIX balance. You need ${formatOrix(shortfall)} more to complete this order.`;
+        elements.cartBalanceWarning.textContent = warnText;
+        elements.cartBalanceWarning.classList.add("show");
+        elements.checkoutBalanceWarning.textContent = warnText;
+        elements.checkoutBalanceWarning.classList.add("show");
+    } else {
+        elements.cartBalanceWarning.textContent = "";
+        elements.cartBalanceWarning.classList.remove("show");
+        elements.checkoutBalanceWarning.textContent = "";
+        elements.checkoutBalanceWarning.classList.remove("show");
+    }
 }
 
 function renderProducts() {
@@ -2036,9 +2165,9 @@ function renderProducts() {
     });
 
     if (state.sort === "low") {
-        filtered.sort((a, b) => (a.price || 0) - (b.price || 0));
+        filtered.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
     } else if (state.sort === "high") {
-        filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
+        filtered.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
     } else if (state.sort === "name") {
         filtered.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
     }
@@ -2078,7 +2207,7 @@ function renderProducts() {
                     <p class="product-description">${escapeHTML(product.description)}</p>
                     <div class="product-bottom">
                         <div class="product-price">
-                            ${money(product.price)}
+                            ${formatUsd(product.price)}
                             <small>Seller: ${escapeHTML(product.seller || "ORIX Official")}</small>
                         </div>
                         <button class="add-btn" data-add="${escapeHTML(product.id)}">+ Add</button>
@@ -2121,12 +2250,14 @@ function renderCart() {
 
     elements.cartCount.textContent = count;
     elements.drawerCount.textContent = `(${count})`;
-    elements.subtotal.textContent = money(subtotal);
-    elements.total.textContent = money(subtotal);
-    elements.checkoutSubtotal.textContent = money(subtotal);
+    elements.subtotal.textContent = formatUsd(subtotal);
+    elements.total.textContent = formatUsd(subtotal);
+    elements.checkoutSubtotal.textContent = formatUsd(subtotal);
 
     elements.shippingCost.textContent = cartHasPhysicalProducts() ? "Calculated at checkout" : "Not applicable";
     elements.shippingFields.hidden = !cartHasPhysicalProducts();
+
+    updateLiveOrixDisplays();
 
     if (count === 0) {
         elements.cartItems.innerHTML = `
@@ -2150,7 +2281,7 @@ function renderCart() {
                 <div class="cart-item-icon">${visual}</div>
                 <div>
                     <h4>${escapeHTML(product.name)}</h4>
-                    <p>${money((product.price || 0) * quantity)}</p>
+                    <p>${formatUsd((Number(product.price) || 0) * quantity)}</p>
                     <div class="quantity-controls">
                         <button data-minus="${id}">−</button>
                         <span>${quantity}</span>
@@ -2184,9 +2315,6 @@ function openModal(id) {
 function closeModal(id) {
     document.getElementById(id).classList.remove("open");
     document.body.style.overflow = "";
-    if (id === "sellerModal") {
-        stopSellerCamera();
-    }
 }
 
 /* Event Listeners */
@@ -2229,36 +2357,71 @@ document.addEventListener("keydown", e => {
 });
 
 /* =========================================================
-   Live Firebase Authentication & Balance Tracker
+   Live Firebase Authentication, Balance & Exchange Rate Listeners
    ========================================================= */
+function detachLiveListeners() {
+    if (unsubscribeUserBalance) {
+        unsubscribeUserBalance();
+        unsubscribeUserBalance = null;
+    }
+    if (unsubscribeExchangeRate) {
+        unsubscribeExchangeRate();
+        unsubscribeExchangeRate = null;
+    }
+}
+
 firebase.auth().onAuthStateChanged((user) => {
+    detachLiveListeners();
+
     if (user) {
         // USER IS LOGGED IN
         document.getElementById("loggedInActions").style.display = "flex";
         document.getElementById("signInBtn").style.display = "none";
 
-        // Pre-fill seller email with verified account email if blank
+        // Pre-fill seller & checkout email with verified account email if blank
         const sellerEmailEl = document.getElementById("sellerEmail");
         if (sellerEmailEl && !sellerEmailEl.value && user.email) {
             sellerEmailEl.value = user.email;
+        }
+        const customerEmailEl = document.getElementById("customerEmail");
+        if (customerEmailEl && !customerEmailEl.value && user.email) {
+            customerEmailEl.value = user.email;
         }
 
         // 1. Fetch products NOW that we have authorization!
         loadProductsFromFirebase();
 
-        // 2. Fetch live balance
-        db.collection("users").doc(user.uid).onSnapshot(doc => {
+        // 2. Listen to live user ORIX balance
+        unsubscribeUserBalance = db.collection("users").doc(user.uid).onSnapshot(doc => {
             if (doc.exists) {
-                state.balance = doc.data().balance || 0;
-                elements.headerBalance.textContent = money(state.balance);
+                state.balance = Number(doc.data().balance) || 0;
+                elements.headerBalance.textContent = formatOrix(state.balance);
+                updateLiveOrixDisplays();
             }
+        }, err => {
+            console.error("Balance listener error:", err);
+        });
+
+        // 3. Listen to live admin_settings/financials exchange rate (orixToUsdtRate)
+        unsubscribeExchangeRate = db.collection("admin_settings").doc("financials").onSnapshot(doc => {
+            if (doc.exists) {
+                const liveRate = Number(doc.data().orixToUsdtRate);
+                if (Number.isFinite(liveRate) && liveRate > 0) {
+                    state.exchangeRate = liveRate;
+                    updateLiveOrixDisplays();
+                }
+            }
+        }, err => {
+            console.error("Exchange rate listener error:", err);
         });
     } else {
         // USER IS LOGGED OUT
         document.getElementById("loggedInActions").style.display = "none";
         document.getElementById("signInBtn").style.display = "inline-flex";
         state.balance = 0;
-        elements.headerBalance.textContent = money(0);
+        state.exchangeRate = 0;
+        elements.headerBalance.textContent = formatOrix(0);
+        updateLiveOrixDisplays();
 
         // 1. Clear products from screen to protect database
         products = [];
@@ -2293,9 +2456,10 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
     }
 });
 
-// CHECKOUT LOGIC WITH CLOUD FUNCTION INTEGRATION
+// CHECKOUT LOGIC WITH LIVE USD -> ORIX CHECK & CLOUD FUNCTION INTEGRATION
 document.getElementById("checkoutBtn").addEventListener("click", () => {
     if (getCartCount() === 0) return showToast("Add products to your cart first.");
+    updateLiveOrixDisplays();
     openModal("checkoutModal");
 });
 
@@ -2303,6 +2467,14 @@ document.getElementById("checkoutForm").addEventListener("submit", async e => {
     e.preventDefault();
     if (getCartCount() === 0) return showToast("Your cart is empty.");
     if (!firebase.auth().currentUser) return showToast("You must be logged in to order.");
+
+    const subtotalUsd = getCartSubtotal();
+    const expectedOrix = calculateOrixRequired(subtotalUsd);
+
+    if (expectedOrix !== null && expectedOrix > state.balance) {
+        showToast(`Insufficient ORIX balance. You need ${formatOrix(expectedOrix)} for this order.`);
+        return;
+    }
 
     const orderData = {
         customerName: document.getElementById("customerName").value.trim(),
@@ -2317,31 +2489,37 @@ document.getElementById("checkoutForm").addEventListener("submit", async e => {
             quantity: q,
             productDetails: getProduct(id)
         })),
-        subtotal: getCartSubtotal()
+        subtotal: subtotalUsd,
+        currency: "USD"
     };
 
-    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const submitBtn = document.getElementById("completeOrderBtn");
     const originalText = submitBtn.textContent;
     submitBtn.textContent = "Processing...";
     submitBtn.disabled = true;
 
     try {
-        // SECURE CHECKOUT: Call the Cloud Function
+        // SECURE CHECKOUT: Server recalculates USD from Firestore & converts via live orixToUsdtRate
         const placeOrder = firebase.functions().httpsCallable("placeMarketOrder");
-        await placeOrder(orderData);
+        const response = await placeOrder(orderData);
+        const chargedOrix = response?.data?.orixCharged;
 
         state.cart = {};
         renderCart();
         closeModal("checkoutModal");
         e.target.reset();
-        showToast("Order placed successfully! Funds have been deducted from your balance.");
+        showToast(
+            chargedOrix
+                ? `Order placed! ${formatOrix(chargedOrix)} deducted from your balance.`
+                : "Order placed successfully! Funds have been deducted from your balance."
+        );
     } catch (error) {
         console.error("Checkout failed", error);
 
         if (error.message && error.message.includes("Insufficient ORIX balance")) {
-            showToast("Failed: You don't have enough ORIX for this purchase.");
+            showToast(error.message);
         } else {
-            showToast("Failed to place order. Please try again.");
+            showToast(error.message || "Failed to place order. Please try again.");
         }
     } finally {
         submitBtn.textContent = originalText;
@@ -2350,22 +2528,15 @@ document.getElementById("checkoutForm").addEventListener("submit", async e => {
 });
 
 /* =========================================================
-   LOCKED-DOWN SELLER VERIFICATION (24H EXPIRY) -> WHATSAPP (07075439787)
+   LOCKED-DOWN SELLER VERIFICATION (24H EXPIRY, 2 MB MAX) -> WHATSAPP (07075439787)
    ========================================================= */
 const SELLER_WHATSAPP_NUMBER = "2347075439787"; // 07075439787 in international format
-const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15 MB strict limit (matches Storage Rules)
+const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB strict limit (matches Storage Rules)
 const REQUEST_EXPIRY_HOURS = 24;
 const REQUEST_EXPIRY_MS = REQUEST_EXPIRY_HOURS * 60 * 60 * 1000;
 const SUBMISSION_COOLDOWN_MS = 60 * 1000; // 1-minute client cooldown against accidental double-submits
 
 const sellerMediaState = {
-    stream: null,
-    recorder: null,
-    recordedChunks: [],
-    recordedVideoFile: null,
-    recordedVideoUrl: null,
-    recordedAt: null,
-    countdownTimer: null,
     preparedFiles: [],
     preparedMessage: "",
     previewUrls: {},
@@ -2389,7 +2560,8 @@ function generateSecureRequestId() {
 function validateFileSize(file, label) {
     if (!file) return false;
     if (file.size > MAX_UPLOAD_BYTES) {
-        showToast(`${label} exceeds the 15 MB limit. Please upload a smaller file.`);
+        const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+        showToast(`${label} (${sizeMb} MB) exceeds the 2 MB limit. Please choose a smaller file.`);
         return false;
     }
     if (file.size === 0) {
@@ -2399,7 +2571,7 @@ function validateFileSize(file, label) {
     return true;
 }
 
-// Preview helper for the 3 product image slots
+// Gallery image picker & live preview for the 3 product image slots
 function bindProductImagePreview(inputId, slotId, label) {
     const input = document.getElementById(inputId);
     const slot = document.getElementById(slotId);
@@ -2433,9 +2605,12 @@ function bindProductImagePreview(inputId, slotId, label) {
         img.src = objUrl;
         img.alt = file.name;
 
+        const sizeKb = Math.max(1, Math.round(file.size / 1024));
+        const sizeLabel = sizeKb >= 1024 ? `${(sizeKb / 1024).toFixed(2)} MB` : `${sizeKb} KB`;
+
         const badge = document.createElement("span");
         badge.className = "preview-badge";
-        badge.textContent = `✓ ${file.name}`;
+        badge.textContent = `✓ ${sizeLabel} • Tap to change`;
 
         slot.appendChild(img);
         slot.appendChild(badge);
@@ -2447,7 +2622,7 @@ bindProductImagePreview("sellerProdImg1", "prodSlot1", "Product Photo 1");
 bindProductImagePreview("sellerProdImg2", "prodSlot2", "Product Photo 2");
 bindProductImagePreview("sellerProdImg3", "prodSlot3", "Product Photo 3");
 
-// Proof of ownership (Image or PDF) preview
+// Proof of ownership (Image or PDF) picker & preview
 const proofInput = document.getElementById("sellerProofFile");
 const proofBox = document.getElementById("proofUploadBox");
 const proofThumb = document.getElementById("proofPreviewThumb");
@@ -2462,7 +2637,7 @@ proofInput.addEventListener("change", () => {
     if (!file) {
         proofBox.classList.remove("has-file");
         proofThumb.innerHTML = "📄";
-        proofNameLabel.textContent = "Upload Receipt, Invoice, or Ownership Document";
+        proofNameLabel.textContent = "Tap to upload Receipt, Invoice, or Ownership Document";
         return;
     }
     const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
@@ -2479,8 +2654,9 @@ proofInput.addEventListener("change", () => {
         return;
     }
 
+    const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
     proofBox.classList.add("has-file");
-    proofNameLabel.textContent = `✓ ${file.name}`;
+    proofNameLabel.textContent = `✓ ${file.name} (${sizeMb} MB)`;
     if (isImg) {
         const url = URL.createObjectURL(file);
         sellerMediaState.previewUrls.proof = url;
@@ -2488,230 +2664,6 @@ proofInput.addEventListener("change", () => {
     } else {
         proofThumb.innerHTML = "📑";
     }
-});
-
-// Live Face Verification Camera + Guided Liveness Recorder
-const liveVideoEl = document.getElementById("livenessLiveVideo");
-const playbackVideoEl = document.getElementById("livenessPlaybackVideo");
-const livenessPlaceholder = document.getElementById("livenessPlaceholder");
-const livenessRecBadge = document.getElementById("livenessRecBadge");
-const livenessTimerText = document.getElementById("livenessTimerText");
-const livenessPromptOverlay = document.getElementById("livenessPromptOverlay");
-const livenessStatus = document.getElementById("livenessStatus");
-const startCameraBtn = document.getElementById("startCameraBtn");
-const recordVideoBtn = document.getElementById("recordVideoBtn");
-const retakeVideoBtn = document.getElementById("retakeVideoBtn");
-const fallbackWrap = document.getElementById("livenessFallbackWrap");
-const fallbackVideoInput = document.getElementById("sellerVideoFallback");
-
-function stopSellerCamera() {
-    clearInterval(sellerMediaState.countdownTimer);
-    sellerMediaState.countdownTimer = null;
-
-    if (sellerMediaState.recorder && sellerMediaState.recorder.state === "recording") {
-        try { sellerMediaState.recorder.stop(); } catch (_) {}
-    }
-    if (sellerMediaState.stream) {
-        sellerMediaState.stream.getTracks().forEach(track => track.stop());
-        sellerMediaState.stream = null;
-    }
-    liveVideoEl.srcObject = null;
-    livenessRecBadge.style.display = "none";
-    livenessPromptOverlay.style.display = "none";
-}
-
-function resetLivenessUI() {
-    stopSellerCamera();
-    if (sellerMediaState.recordedVideoUrl) {
-        URL.revokeObjectURL(sellerMediaState.recordedVideoUrl);
-    }
-    sellerMediaState.recordedVideoFile = null;
-    sellerMediaState.recordedVideoUrl = null;
-    sellerMediaState.recordedAt = null;
-    sellerMediaState.recordedChunks = [];
-
-    liveVideoEl.style.display = "none";
-    playbackVideoEl.style.display = "none";
-    playbackVideoEl.src = "";
-    livenessPlaceholder.style.display = "block";
-    startCameraBtn.style.display = "inline-flex";
-    startCameraBtn.textContent = "📷 Start Camera";
-    recordVideoBtn.style.display = "inline-flex";
-    recordVideoBtn.disabled = true;
-    retakeVideoBtn.style.display = "none";
-    livenessStatus.classList.remove("verified");
-    livenessStatus.textContent = "Not recorded yet. Please record a live video turning your face and smiling.";
-}
-
-startCameraBtn.addEventListener("click", async () => {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        fallbackWrap.style.display = "block";
-        showToast("Live recorder unavailable on this browser. Use the camera upload below.");
-        return;
-    }
-
-    try {
-        stopSellerCamera();
-        const stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
-            audio: false
-        });
-        sellerMediaState.stream = stream;
-        liveVideoEl.srcObject = stream;
-        liveVideoEl.style.display = "block";
-        playbackVideoEl.style.display = "none";
-        livenessPlaceholder.style.display = "none";
-        livenessPromptOverlay.style.display = "block";
-        livenessPromptOverlay.textContent = "Position your face clearly, then tap Record (6s)";
-        recordVideoBtn.disabled = false;
-        retakeVideoBtn.style.display = "none";
-        startCameraBtn.textContent = "📷 Camera Ready";
-        livenessStatus.classList.remove("verified");
-        livenessStatus.textContent = "Camera active. Tap Record and follow the on-screen turn & smile steps.";
-    } catch (err) {
-        console.error("Camera error:", err);
-        fallbackWrap.style.display = "block";
-        showToast("Camera permission denied or unavailable. Use the video upload option below.");
-    }
-});
-
-recordVideoBtn.addEventListener("click", () => {
-    if (!sellerMediaState.stream) {
-        showToast("Please start the camera first.");
-        return;
-    }
-
-    const mimeCandidates = [
-        "video/mp4;codecs=avc1",
-        "video/mp4",
-        "video/webm;codecs=vp9",
-        "video/webm;codecs=vp8",
-        "video/webm"
-    ];
-    const supportedMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || "";
-
-    try {
-        sellerMediaState.recordedChunks = [];
-        const options = supportedMime
-            ? { mimeType: supportedMime, videoBitsPerSecond: 900000 }
-            : { videoBitsPerSecond: 900000 };
-        const recorder = new MediaRecorder(sellerMediaState.stream, options);
-
-        sellerMediaState.recorder = recorder;
-        recordVideoBtn.disabled = true;
-        startCameraBtn.disabled = true;
-        livenessRecBadge.style.display = "inline-flex";
-        livenessPromptOverlay.style.display = "block";
-
-        recorder.ondataavailable = event => {
-            if (event.data && event.data.size > 0) {
-                sellerMediaState.recordedChunks.push(event.data);
-            }
-        };
-
-        recorder.onstop = () => {
-            const rawMime = (recorder.mimeType || supportedMime || "video/webm").split(";")[0];
-            const ext = rawMime.includes("mp4") ? "mp4" : "webm";
-            const blob = new Blob(sellerMediaState.recordedChunks, { type: rawMime });
-            const timestampMs = Date.now();
-            const file = new File([blob], `face_verification_${timestampMs}.${ext}`, { type: rawMime });
-
-            if (!validateFileSize(file, "Live face video")) {
-                resetLivenessUI();
-                return;
-            }
-
-            if (sellerMediaState.recordedVideoUrl) {
-                URL.revokeObjectURL(sellerMediaState.recordedVideoUrl);
-            }
-            const previewUrl = URL.createObjectURL(blob);
-
-            sellerMediaState.recordedVideoFile = file;
-            sellerMediaState.recordedVideoUrl = previewUrl;
-            sellerMediaState.recordedAt = new Date(timestampMs);
-
-            stopSellerCamera();
-            liveVideoEl.style.display = "none";
-            playbackVideoEl.src = previewUrl;
-            playbackVideoEl.style.display = "block";
-            startCameraBtn.style.display = "none";
-            startCameraBtn.disabled = false;
-            recordVideoBtn.style.display = "none";
-            retakeVideoBtn.style.display = "inline-flex";
-
-            livenessStatus.classList.add("verified");
-            livenessStatus.textContent = `✓ Live face video recorded at ${sellerMediaState.recordedAt.toLocaleString()}`;
-            showToast("Live face verification video captured!");
-        };
-
-        recorder.start(250);
-
-        const totalSeconds = 6;
-        let elapsed = 0;
-        const updatePrompt = () => {
-            const left = Math.max(0, totalSeconds - elapsed);
-            livenessTimerText.textContent = `REC 0:0${left}`;
-            if (elapsed < 2) {
-                livenessPromptOverlay.textContent = "Step 1/3: Look straight at the camera";
-            } else if (elapsed < 4) {
-                livenessPromptOverlay.textContent = "Step 2/3: Slowly turn your face LEFT & RIGHT";
-            } else {
-                livenessPromptOverlay.textContent = "Step 3/3: Look back & SMILE 😊";
-            }
-        };
-        updatePrompt();
-
-        sellerMediaState.countdownTimer = setInterval(() => {
-            elapsed += 1;
-            if (elapsed >= totalSeconds) {
-                clearInterval(sellerMediaState.countdownTimer);
-                sellerMediaState.countdownTimer = null;
-                if (recorder.state === "recording") {
-                    recorder.stop();
-                }
-            } else {
-                updatePrompt();
-            }
-        }, 1000);
-    } catch (err) {
-        console.error("Recorder failed:", err);
-        startCameraBtn.disabled = false;
-        fallbackWrap.style.display = "block";
-        showToast("Could not record live video. Please use the fallback video upload below.");
-    }
-});
-
-retakeVideoBtn.addEventListener("click", () => {
-    resetLivenessUI();
-    startCameraBtn.click();
-});
-
-fallbackVideoInput.addEventListener("change", () => {
-    const file = fallbackVideoInput.files && fallbackVideoInput.files[0];
-    if (!file) return;
-    if (!file.type.startsWith("video/")) {
-        showToast("Please record or select a valid video file.");
-        fallbackVideoInput.value = "";
-        return;
-    }
-    if (!validateFileSize(file, "Face verification video")) {
-        fallbackVideoInput.value = "";
-        return;
-    }
-    if (sellerMediaState.recordedVideoUrl) {
-        URL.revokeObjectURL(sellerMediaState.recordedVideoUrl);
-    }
-    const url = URL.createObjectURL(file);
-    sellerMediaState.recordedVideoFile = file;
-    sellerMediaState.recordedVideoUrl = url;
-    sellerMediaState.recordedAt = new Date();
-
-    liveVideoEl.style.display = "none";
-    livenessPlaceholder.style.display = "none";
-    playbackVideoEl.src = url;
-    playbackVideoEl.style.display = "block";
-    livenessStatus.classList.add("verified");
-    livenessStatus.textContent = `✓ Face video attached (${file.name}) at ${sellerMediaState.recordedAt.toLocaleString()}`;
 });
 
 // Locked-down UID-scoped upload helper matching Storage Rules
@@ -2782,43 +2734,43 @@ document.getElementById("sellerForm").addEventListener("submit", async e => {
     const sellerEmail = document.getElementById("sellerEmail").value.trim();
     const sellerType = document.getElementById("sellerType").value;
     const productName = document.getElementById("sellerProductName").value.trim();
-    const productPrice = document.getElementById("sellerProductPrice").value.trim();
+    const rawProductPrice = parseFloat(document.getElementById("sellerProductPrice").value);
     const conditionEl = document.querySelector('input[name="productCondition"]:checked');
     const productCondition = conditionEl ? conditionEl.value : "";
     const modelNumber = document.getElementById("sellerModelNumber").value.trim() || "N/A";
     const serialNumber = document.getElementById("sellerSerialNumber").value.trim() || "N/A";
     const productDesc = document.getElementById("sellerProductDesc").value.trim();
 
+    if (!Number.isFinite(rawProductPrice) || rawProductPrice <= 0) {
+        showToast("Please enter a valid expected price in US Dollars ($).");
+        return;
+    }
+    const productPrice = `${formatUsd(rawProductPrice)} USD`;
+
     const img1 = document.getElementById("sellerProdImg1").files[0];
     const img2 = document.getElementById("sellerProdImg2").files[0];
     const img3 = document.getElementById("sellerProdImg3").files[0];
     const proofFile = document.getElementById("sellerProofFile").files[0];
-    const faceVideo = sellerMediaState.recordedVideoFile;
 
     if (!productCondition) {
         showToast("Please select whether the product is New or Fairly Used.");
         return;
     }
     if (!img1 || !img2 || !img3) {
-        showToast("Please upload all 3 product images.");
+        showToast("Please select all 3 product images from your gallery.");
         return;
     }
     if (!proofFile) {
         showToast("Please upload proof of original ownership (Image or PDF).");
         return;
     }
-    if (!faceVideo) {
-        showToast("Please record the live face verification video (turn face & smile) before submitting.");
-        return;
-    }
 
-    // Strict client-side size & type enforcement before uploading
+    // Strict client-side 2 MB size enforcement before uploading
     if (
         !validateFileSize(img1, "Product Photo 1") ||
         !validateFileSize(img2, "Product Photo 2") ||
         !validateFileSize(img3, "Product Photo 3") ||
-        !validateFileSize(proofFile, "Ownership Proof") ||
-        !validateFileSize(faceVideo, "Live Face Video")
+        !validateFileSize(proofFile, "Ownership Proof")
     ) {
         return;
     }
@@ -2826,7 +2778,7 @@ document.getElementById("sellerForm").addEventListener("submit", async e => {
     const submitBtn = document.getElementById("sellerSubmitBtn");
     const originalText = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = "Uploading verification media (0/5)...";
+    submitBtn.textContent = "Uploading verification files (0/4)...";
 
     const submittedAt = new Date();
     const expiresAt = new Date(submittedAt.getTime() + REQUEST_EXPIRY_MS);
@@ -2847,17 +2799,15 @@ document.getElementById("sellerForm").addEventListener("submit", async e => {
 
     try {
         const url1 = await uploadSellerMediaFile(user.uid, requestId, "product_1", img1, expiresAtIso);
-        submitBtn.textContent = "Uploading verification media (1/5)...";
+        submitBtn.textContent = "Uploading verification files (1/4)...";
         const url2 = await uploadSellerMediaFile(user.uid, requestId, "product_2", img2, expiresAtIso);
-        submitBtn.textContent = "Uploading verification media (2/5)...";
+        submitBtn.textContent = "Uploading verification files (2/4)...";
         const url3 = await uploadSellerMediaFile(user.uid, requestId, "product_3", img3, expiresAtIso);
-        submitBtn.textContent = "Uploading verification media (3/5)...";
+        submitBtn.textContent = "Uploading verification files (3/4)...";
         const proofUrl = await uploadSellerMediaFile(user.uid, requestId, "ownership_proof", proofFile, expiresAtIso);
-        submitBtn.textContent = "Uploading verification media (4/5)...";
-        const videoUrl = await uploadSellerMediaFile(user.uid, requestId, "live_face_video", faceVideo, expiresAtIso);
         submitBtn.textContent = "Saving secure verification record...";
 
-        mediaLinks = { url1, url2, url3, proofUrl, videoUrl };
+        mediaLinks = { url1, url2, url3, proofUrl };
 
         // Write authoritative record with 24-hour expiry to Firestore (matched by Security Rules)
         await db.collection("seller_applications").doc(requestId).set({
@@ -2889,7 +2839,7 @@ document.getElementById("sellerForm").addEventListener("submit", async e => {
         sellerMediaState.lastSubmitAt = Date.now();
     } catch (err) {
         console.error("Locked seller upload failed:", err);
-        showToast("Upload blocked or failed. Please ensure you are logged in and files are under 15 MB.");
+        showToast("Upload blocked or failed. Ensure you are logged in and each file is under 2 MB.");
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
         return;
@@ -2916,19 +2866,18 @@ document.getElementById("sellerForm").addEventListener("submit", async e => {
         `• Serial Number: ${serialNumber}`,
         `• Description & Location: ${productDesc}`,
         ``,
-        `🛡️ *VERIFICATION MEDIA (Auto-deletes after 24h)*`,
+        `🛡️ *VERIFICATION FILES (Auto-deletes after 24h)*`,
         `📷 *Product Image 1:* ${mediaLinks.url1}`,
         `📷 *Product Image 2:* ${mediaLinks.url2}`,
         `📷 *Product Image 3:* ${mediaLinks.url3}`,
         `📄 *Proof of Ownership (${proofFile.name}):* ${mediaLinks.proofUrl}`,
-        `🎥 *Live Face Video (Turn & Smile):* ${mediaLinks.videoUrl}`,
         ``,
         `_Verify Ref ID against Firestore seller_applications before approval._`
     ].join("\n");
 
     const whatsappUrl = `https://wa.me/${SELLER_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
-    sellerMediaState.preparedFiles = [img1, img2, img3, proofFile, faceVideo];
+    sellerMediaState.preparedFiles = [img1, img2, img3, proofFile];
     sellerMediaState.preparedMessage = whatsappMessage;
 
     const waPanel = document.getElementById("waReadyPanel");
@@ -2943,7 +2892,7 @@ document.getElementById("sellerForm").addEventListener("submit", async e => {
         navigator.canShare && navigator.canShare({ files: sellerMediaState.preparedFiles })
     );
     waShareFilesBtn.style.display = canNativeShareFiles ? "inline-flex" : "none";
-    waReadyNote.innerHTML = `All 3 product photos, ownership proof, and your live face video are securely uploaded and will <strong>auto-delete at ${escapeHTML(readableExpiry)}</strong>. Tap below to open WhatsApp to <strong>07075>MARKET ADMIN</strong> and press <strong>Send</strong>.`;
+    waReadyNote.innerHTML = `All 3 product photos and your ownership proof are securely uploaded and will <strong>auto-delete at ${escapeHTML(readableExpiry)}</strong>. Tap below to open WhatsApp to <strong>MARKET ADMINISTRATOR</strong> and press <strong>Send</strong>.`;
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     showToast("Opening WhatsApp — tap Send to complete your request!");
@@ -2952,7 +2901,7 @@ document.getElementById("sellerForm").addEventListener("submit", async e => {
     submitBtn.disabled = false;
 });
 
-elements.headerBalance.textContent = money(state.balance);
+elements.headerBalance.textContent = formatOrix(state.balance);
 document.getElementById("year").textContent = new Date().getFullYear();
 
 renderCart();
