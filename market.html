@@ -548,6 +548,20 @@ h1,h2,h3 {
     font-weight: 400;
 }
 
+.product-orix-badge {
+    display: block;
+    width: fit-content;
+    margin: 4px 0 3px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(119,101,255,.16);
+    border: 1px solid rgba(119,101,255,.35);
+    color: #c5baff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
 .add-btn {
     border: none;
     background: var(--gradient);
@@ -1560,7 +1574,7 @@ footer {
             <div>
                 <div class="eyebrow">THE MARKETPLACE</div>
                 <h2>Discover <span class="gradient-text">Products.</span></h2>
-                <p>Find something you love — all prices listed in US Dollars ($).</p>
+                <p>Find something you love — all prices listed in US Dollars ($) with live ORIX conversion.</p>
             </div>
 
             <div style="font-size:12px;color:var(--muted)">
@@ -1970,6 +1984,20 @@ let products = []; // Starts empty, fetches from database
 let unsubscribeUserBalance = null;
 let unsubscribeExchangeRate = null;
 
+// Cached number formatters for smooth live rendering
+const usdFormatter = new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+});
+const orixIntFormatter = new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+});
+const orixDecFormatter = new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+});
+
 // Fetch products from Firebase
 async function loadProductsFromFirebase() {
     try {
@@ -2019,19 +2047,13 @@ const state = {
 };
 
 // Buyer & seller market prices formatted in US Dollars ($)
-const formatUsd = amount => {
-    const num = Number(amount) || 0;
-    return `$${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-};
+const formatUsd = amount => `$${usdFormatter.format(Number(amount) || 0)}`;
 
 // User wallet & conversion totals formatted in ORIX
 const formatOrix = amount => {
     const num = Number(amount) || 0;
     const hasFraction = Math.abs(num - Math.round(num)) > 0.0001;
-    return `${num.toLocaleString("en-US", {
-        minimumFractionDigits: hasFraction ? 2 : 0,
-        maximumFractionDigits: 2
-    })} ORIX`;
+    return `${hasFraction ? orixDecFormatter.format(num) : orixIntFormatter.format(num)} ORIX`;
 };
 
 // Format live exchange rate cleanly without scientific notation
@@ -2192,6 +2214,11 @@ function renderProducts() {
             ? `<img src="${escapeHTML(product.imageUrl)}" alt="${escapeHTML(product.name)}" loading="lazy">`
             : `<span class="product-emoji" aria-hidden="true">${escapeHTML(displayEmoji)}</span>`;
 
+        const orixEquivalent = calculateOrixRequired(Number(product.price) || 0);
+        const orixBadge = (orixEquivalent !== null && orixEquivalent > 0)
+            ? `<span class="product-orix-badge">≈ ${formatOrix(orixEquivalent)}</span>`
+            : "";
+
         return `
             <article class="product-card">
                 <div class="product-image">
@@ -2208,6 +2235,7 @@ function renderProducts() {
                     <div class="product-bottom">
                         <div class="product-price">
                             ${formatUsd(product.price)}
+                            ${orixBadge}
                             <small>Seller: ${escapeHTML(product.seller || "ORIX Official")}</small>
                         </div>
                         <button class="add-btn" data-add="${escapeHTML(product.id)}">+ Add</button>
@@ -2409,6 +2437,7 @@ firebase.auth().onAuthStateChanged((user) => {
                 if (Number.isFinite(liveRate) && liveRate > 0) {
                     state.exchangeRate = liveRate;
                     updateLiveOrixDisplays();
+                    renderProducts();
                 }
             }
         }, err => {
