@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Official ORIX Broker — Buy ORIX Points securely with Paystack for in-app purchases and ORIX Market.">
+<title>ORIX Broker | Buy ORIX Points</title>
+
+<!-- Firebase SDKs (Compat v9.22.1) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-check-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-analytics-compat.js"></script>
+
+<!-- Paystack Inline Checkout -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080b18;
+    --panel: #10162b;
+    --panel2: #151d36;
+    --cyan: #38e8ff;
+    --purple: #7765ff;
+    --green: #25d366;
+    --amber: #ffb74d;
+    --danger: #ff6b81;
+    --text: #f4f7ff;
+    --muted: #9ba8c5;
+    --border: rgba(140,166,255,.15);
+    --gradient: linear-gradient(110deg,#38e8ff,#7765ff);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    line-height: 1.6;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(1240px,92%);
+    margin: auto;
+}
+
+.gradient-text {
+    background: var(--gradient);
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(8,11,24,.94);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Space Grotesk",sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: color .2s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.wallet-balance {
+    padding: 9px 14px;
+    background: rgba(56,232,255,.07);
+    border: 1px solid rgba(56,232,255,.2);
+    border-radius: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.wallet-balance strong {
+    color: var(--cyan);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary {
+    color: #07101b;
+    background: var(--gradient);
+}
+
+.btn-outline {
+    color: var(--text);
+    border-color: var(--border);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    border-color: var(--cyan);
+}
+
+.btn-whatsapp {
+    background: var(--green);
+    color: #051b0e;
+    font-weight: 800;
+}
+
+.btn-whatsapp:hover {
+    filter: brightness(1.08);
+}
+
+.mobile-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+/* Hero */
+.hero {
+    padding: 70px 0 45px;
+    background:
+        radial-gradient(ellipse at 80% 0%,rgba(91,75,255,.17),transparent 45%),
+        radial-gradient(ellipse at 10% 50%,rgba(56,232,255,.08),transparent 35%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--cyan);
+}
+
+h1, h2, h3, h4 {
+    font-family: "Space Grotesk",sans-serif;
+}
+
+.hero h1 {
+    font-size: clamp(38px,5.2vw,64px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 590px;
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 26px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.market-art {
+    min-height: 280px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.art-circle {
+    width: 235px;
+    height: 235px;
+    border-radius: 50%;
+    border: 1px solid rgba(56,232,255,.45);
+    background: radial-gradient(circle,rgba(56,232,255,.15),rgba(119,101,255,.08),transparent 70%);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 80px rgba(56,232,255,.08);
+    position: relative;
+}
+
+.art-circle::before,
+.art-circle::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(119,101,255,.4);
+    border-radius: 50%;
+    inset: -25px;
+    transform: rotate(35deg) scaleY(.5);
+}
+
+.art-circle::after {
+    transform: rotate(-35deg) scaleY(.5);
+}
+
+.art-label {
+    position: absolute;
+    padding: 13px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 11px;
+    box-shadow: 0 10px 40px #0004;
+}
+
+.art-label.one {
+    top: 16px;
+    right: 0;
+}
+
+.art-label.two {
+    bottom: 20px;
+    left: 0;
+}
+
+.art-label strong {
+    color: var(--cyan);
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 44px;
+}
+
+.benefit {
+    padding: 17px;
+    border: 1px solid var(--border);
+    background: rgba(16,22,43,.65);
+    border-radius: 12px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.benefit strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+/* Account Status Strip */
+.account-strip {
+    margin-top: 26px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(56,232,255,.25);
+    background: rgba(16,22,43,.85);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.account-strip-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.account-strip-info strong {
+    font-size: 14px;
+    color: var(--text);
+}
+
+.account-strip-info span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.rate-pill {
+    padding: 8px 13px;
+    border-radius: 9px;
+    background: rgba(119,101,255,.14);
+    border: 1px solid rgba(119,101,255,.35);
+    font-size: 12px;
+    color: #d3cbff;
+    font-weight: 600;
+}
+
+/* Sections */
+.broker-section {
+    padding: 60px 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.section-heading h2 {
+    font-size: clamp(26px,3.4vw,38px);
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Packages Grid */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.package-card {
+    position: relative;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: transform .25s, border-color .25s;
+}
+
+.package-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56,232,255,.45);
+}
+
+.package-card.featured {
+    border-color: rgba(56,232,255,.55);
+    background: linear-gradient(160deg, rgba(56,232,255,.08), rgba(16,22,43,1) 55%);
+    box-shadow: 0 12px 40px rgba(56,232,255,.08);
+}
+
+.package-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    background: rgba(56,232,255,.15);
+    border: 1px solid rgba(56,232,255,.4);
+    color: var(--cyan);
+}
+
+.package-tier {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+.package-orix {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 6px;
+    color: var(--text);
+}
+
+.package-price-box {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+}
+
+.package-ngn {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--cyan);
+}
+
+.package-usd {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.package-perks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.package-perks li::before {
+    content: "✓ ";
+    color: var(--green);
+    font-weight: 800;
+}
+
+/* Custom Broker Calculator */
+.broker-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.broker-card {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 26px;
+}
+
+.mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mode-tab {
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #0b1020;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.mode-tab.active {
+    border-color: var(--cyan);
+    background: rgba(56,232,255,.1);
+    color: var(--text);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    background: #0b1020;
+    color: white;
+    border-radius: 9px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--cyan);
+}
+
+.form-group input[readonly] {
+    color: var(--muted);
+    background: rgba(11,16,32,.6);
+}
+
+.quick-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.quick-chip {
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.quick-chip:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.summary-box {
+    border: 1px solid rgba(56,232,255,.25);
+    background: rgba(56,232,255,.05);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.summary-row strong {
+    color: var(--text);
+}
+
+.summary-row.highlight {
+    margin-top: 12px;
+    margin-bottom: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 800;
+}
+
+.summary-row.highlight strong {
+    color: var(--cyan);
+}
+
+.security-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(56,232,255,.25);
+    background: rgba(56,232,255,.06);
+    font-size: 11px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.warning-pill {
+    display: none;
+    padding: 10px 13px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,107,129,.45);
+    background: rgba(255,107,129,.1);
+    color: #ff9eb0;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.warning-pill.show {
+    display: block;
+}
+
+/* Steps Card */
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.step-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+}
+
+.step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--gradient);
+    color: #07101b;
+    font-weight: 800;
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.step-item h4 {
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.step-item p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+/* Orders Table / Cards */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.order-row {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: center;
+}
+
+.order-ref {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-all;
+}
+
+.order-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.order-amount {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--cyan);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    width: fit-content;
+}
+
+.status-badge.pending {
+    background: rgba(255,183,77,.14);
+    border: 1px solid rgba(255,183,77,.45);
+    color: var(--amber);
+}
+
+.status-badge.credited {
+    background: rgba(37,211,102,.14);
+    border: 1px solid rgba(37,211,102,.45);
+    color: #7dffb0;
+}
+
+.status-badge.rejected {
+    background: rgba(255,107,129,.14);
+    border: 1px solid rgba(255,107,129,.45);
+    color: #ff9eb0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 46px 20px;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    background: rgba(16,22,43,.45);
+}
+
+/* Modals */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    padding: 40px 20px;
+    background: rgba(0,0,0,.76);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.modal-backdrop.open {
+    display: flex;
+}
+
+.modal {
+    width: min(500px,100%);
+    margin: auto;
+    padding: 27px;
+    border: 1px solid var(--border);
+    background: #10162b;
+    border-radius: 18px;
+    box-shadow: 0 20px 80px #0008;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.modal-header h2 {
+    font-size: 22px;
+}
+
+.close-btn {
+    background: transparent;
+    color: white;
+    border: 0;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.modal-description {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.receipt-box {
+    border: 1px solid rgba(37,211,102,.4);
+    background: rgba(37,211,102,.06);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.receipt-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.receipt-line:last-child {
+    border-bottom: 0;
+}
+
+.receipt-line span {
+    color: var(--muted);
+}
+
+.receipt-line strong {
+    color: var(--text);
+    text-align: right;
+    word-break: break-all;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-actions .btn {
+    width: 100%;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+.toast {
+    position: fixed;
+    z-index: 200;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%,20px);
+    background: #17213c;
+    border: 1px solid rgba(56,232,255,.35);
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 12px;
+    box-shadow: 0 10px 35px #0006;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+    max-width: 90%;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+@media(max-width:1020px) {
+    .packages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .broker-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-actions .wallet-balance {
+        display: none;
+    }
+}
+
+@media(max-width:760px) {
+    .navbar {
+        min-height: 68px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 68px;
+        background: #0b1020;
+        padding: 20px 5%;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 9px 0;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding-top: 46px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 26px;
+    }
+
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#home" class="logo">
+            <img src="orix_logo.png" alt="ORIX Logo" style="height: 39px; width: auto; max-width: 39px; object-fit: contain;">
+            <span>ORIX <span class="gradient-text">BROKER</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#packages">Point Bundles</a>
+            <a href="#calculator">Custom Order</a>
+            <a href="#orders">My Orders</a>
+            <a href="#how-it-works">How It Works</a>
+        </nav>
+
+        <div class="header-actions">
+            <div id="loggedInActions" style="display: none; align-items: center; gap: 10px;">
+                <div class="wallet-balance">
+                    ORIX Balance: <strong id="headerBalance">0 ORIX</strong>
+                </div>
+                <button class="btn btn-outline" id="signOutBtn" type="button">
+                    Sign Out
+                </button>
+            </div>
+
+            <button class="btn btn-primary" id="signInBtn" type="button">
+                Sign In to Buy
+            </button>
+
+            <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" type="button">
+                ☰
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <div class="eyebrow">OFFICIAL ORIX POINTS BROKER</div>
+
+                <h1>
+                    Top Up Easily.<br>
+                    Buy <span class="gradient-text">ORIX Points.</span>
+                </h1>
+
+                <p>
+                    Purchase ORIX Points securely using Paystack (Card, Bank Transfer, USSD, or OPay).
+                    Once your payment is confirmed, our team manually credits your ORIX app account so
+                    you can spend your points on in-app features, games, and ORIX Market purchases.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#packages" class="btn btn-primary">
+                        Browse Bundles →
+                    </a>
+                    <a href="#calculator" class="btn btn-outline">
+                        Custom Amount
+                    </a>
+                </div>
+            </div>
+
+            <div class="market-art">
+                <div class="art-circle">
+                    <img src="orix_logo.png" alt="ORIX Logo" style="width: 105px; height: 105px; object-fit: contain; filter: drop-shadow(0 0 15px rgba(56,232,255,.6));">
+                </div>
+
+                <div class="art-label one">
+                    <strong>PAYSTACK SECURED</strong><br>
+                    Card • Transfer • USSD
+                </div>
+
+                <div class="art-label two">
+                    <strong>VERIFIED CREDIT</strong><br>
+                    In-App &amp; Market Ready
+                </div>
+            </div>
+        </div>
+
+        <div class="benefits">
+            <div class="benefit">
+                <strong>◇ Paystack Checkout</strong>
+                Fast local Naira payments via Card, Bank Transfer, or USSD.
+            </div>
+            <div class="benefit">
+                <strong>▣ Use Everywhere in ORIX</strong>
+                Spend credited ORIX Points on app unlocks, games, and ORIX Market orders.
+            </div>
+            <div class="benefit">
+                <strong>◈ Manual Admin Verification</strong>
+                Every Paystack reference is checked and credited directly to your UID.
+            </div>
+        </div>
+
+        <!-- Live Account & Rate Strip -->
+        <div class="account-strip">
+            <div class="account-strip-info">
+                <strong id="accountStatusTitle">Sign in required to purchase ORIX Points</strong>
+                <span id="accountStatusSub">Log in with the same email and password you use in the ORIX app.</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div class="rate-pill" id="liveRatePill">Loading live ORIX rate...</div>
+                <button class="btn btn-primary" id="stripSignInBtn" type="button">Sign In</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Preset ORIX Point Bundles -->
+<section class="broker-section" id="packages">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">QUICK TOP-UP BUNDLES</div>
+                <h2>Choose an <span class="gradient-text">ORIX Bundle.</span></h2>
+                <p>Prices update automatically using the live ORIX rate. Sign in first to launch Paystack checkout.</p>
+            </div>
+            <div style="font-size:12px; color:var(--muted);" id="rateSourceNote">
+                Currency: Nigerian Naira (₦)
+            </div>
+        </div>
+
+        <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+</section>
+
+<!-- Custom Amount Calculator + How It Works -->
+<section class="broker-section" id="calculator" style="padding-top: 15px;">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">CUSTOM BROKER ORDER</div>
+                <h2>Buy Any <span class="gradient-text">Amount.</span></h2>
+                <p>Enter the exact ORIX Points you want or the Naira amount you wish to pay.</p>
+            </div>
+        </div>
+
+        <div class="broker-grid">
+            <!-- Left: Checkout Form -->
+            <div class="broker-card">
+                <div class="mode-tabs">
+                    <button type="button" class="mode-tab active" data-mode="orix">Enter ORIX Points</button>
+                    <button type="button" class="mode-tab" data-mode="ngn">Enter Naira (₦)</button>
+                </div>
+
+                <div class="warning-pill" id="calcWarning"></div>
+
+                <form id="customBuyForm">
+                    <div class="form-group">
+                        <label for="calcInput" id="calcInputLabel">ORIX Points to Purchase *</label>
+                        <input id="calcInput" type="number" step="any" min="1" placeholder="e.g. 10000" required>
+                        <div class="quick-chips" id="quickChips">
+                            <button type="button" class="quick-chip" data-quick="1000">1,000 ORIX</button>
+                            <button type="button" class="quick-chip" data-quick="5000">5,000 ORIX</button>
+                            <button type="button" class="quick-chip" data-quick="20000">20,000 ORIX</button>
+                            <button type="button" class="quick-chip" data-quick="50000">50,000 ORIX</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buyerEmailDisplay">ORIX Account Email (Target Account)</label>
+                        <input id="buyerEmailDisplay" type="email" readonly placeholder="Sign in to auto-fill your account email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buyerUidDisplay">ORIX Account UID</label>
+                        <input id="buyerUidDisplay" type="text" readonly placeholder="Sign in to auto-fill your UID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buyerPhone">Phone / WhatsApp Number (for faster verification) *</label>
+                        <input id="buyerPhone" type="tel" maxlength="30" required placeholder="e.g. 08012345678">
+                    </div>
+
+                    <div class="summary-box">
+                        <div class="summary-row">
+                            <span>ORIX Points to Receive</span>
+                            <strong id="summaryOrix">0 ORIX</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>USD Equivalent</span>
+                            <strong id="summaryUsd">$0.00</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Applied Broker Rate</span>
+                            <strong id="summaryRate">Loading...</strong>
+                        </div>
+                        <div class="summary-row highlight">
+                            <span>Total to Pay (Paystack)</span>
+                            <strong id="summaryNgn">₦0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="security-pill">
+                        <span>🛡️</span>
+                        <span>
+                            <strong>Manual Balance Crediting:</strong> After Paystack confirms your payment, your receipt is logged with your UID and Paystack Reference. ORIX Admin verifies the payment and credits your ORIX Points balance manually.
+                        </span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="payCustomBtn" style="width:100%; padding:14px;">
+                        Pay with Paystack →
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: How It Works -->
+            <div class="broker-card" id="how-it-works">
+                <div class="eyebrow" style="margin-bottom:10px;">HOW IT WORKS</div>
+                <h3 style="font-size:22px;">Simple 3-Step Top-Up</h3>
+                <p style="font-size:12px; color:var(--muted); margin-top:6px;">
+                    Your ORIX Points work across both the ORIX mobile app and ORIX Market.
+                </p>
+
+                <div class="steps-list">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div>
+                            <h4>Sign In With Your ORIX Account</h4>
+                            <p>Log in using your exact ORIX app email and password so your UID is attached automatically to the order.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div>
+                            <h4>Complete Payment via Paystack</h4>
+                            <p>Pick a bundle or enter a custom amount, then pay securely with Debit Card, Bank Transfer, USSD, or OPay.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div>
+                            <h4>Admin Verifies &amp; Credits Your Balance</h4>
+                            <p>Keep your Paystack reference or tap <strong>Send Receipt on WhatsApp</strong>. Admin verifies the transaction and updates your ORIX Points balance directly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
+                    Need help with an existing payment? Tap your order below to resend your reference to ORIX Support.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- User's Recent Purchase Orders -->
+<section class="broker-section" id="orders" style="padding-top: 10px;">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">ORDER TRACKER</div>
+                <h2>My <span class="gradient-text">Purchase Orders.</span></h2>
+                <p>Track your Paystack top-up orders and credit status in real time.</p>
+            </div>
+        </div>
+
+        <div class="orders-list" id="ordersList">
+            <div class="empty-state">
+                <h3>Sign in to view your purchase orders</h3>
+                <p style="margin-top:6px; font-size:12px;">Your Paystack receipts and crediting status will appear here once logged in.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>© <span id="year"></span> ORIX Broker. Part of ORIX Network.</div>
+        <div>Payments processed by Paystack. ORIX Points are credited manually after payment verification.</div>
+    </div>
+</footer>
+
+<!-- Sign In Modal -->
+<div class="modal-backdrop" id="authModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <div class="modal-header">
+            <h2 id="authTitle">Sign In to ORIX Broker</h2>
+            <button class="close-btn" data-close-modal="authModal" aria-label="Close" type="button">×</button>
+        </div>
+        <p class="modal-description">
+            You must sign in with your ORIX app account before buying ORIX Points so we know which account to credit.
+        </p>
+        <form id="authForm">
+            <div class="form-group">
+                <label for="authEmail">ORIX Account Email</label>
+                <input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label for="authPassword">Password</label>
+                <input id="authPassword" type="password" required autocomplete="current-password" placeholder="••••••••">
+            </div>
+            <button class="btn btn-primary" type="submit" style="width: 100%; padding: 13px;">
+                Log In
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Payment Success & Manual Verification Receipt Modal -->
+<div class="modal-backdrop" id="receiptModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+        <div class="modal-header">
+            <h2 id="receiptTitle">Payment Received ✅</h2>
+            <button class="close-btn" data-close-modal="receiptModal" aria-label="Close receipt" type="button">×</button>
+        </div>
+        <p class="modal-description" id="receiptSubtitle">
+            Your Paystack payment succeeded! Our admin will verify this reference and manually credit your ORIX Points balance shortly.
+        </p>
+
+        <div class="receipt-box">
+            <div class="receipt-line">
+                <span>Paystack Reference</span>
+                <strong id="rcpRef">—</strong>
+            </div>
+            <div class="receipt-line">
+                <span>Account UID</span>
+                <strong id="rcpUid">—</strong>
+            </div>
+            <div class="receipt-line">
+                <span>Account Email</span>
+                <strong id="rcpEmail">—</strong>
+            </div>
+            <div class="receipt-line">
+                <span>Amount Paid</span>
+                <strong id="rcpNgn">—</strong>
+            </div>
+            <div class="receipt-line">
+                <span>ORIX Points Ordered</span>
+                <strong id="rcpOrix" style="color:var(--cyan);">—</strong>
+            </div>
+            <div class="receipt-line">
+                <span>Status</span>
+                <strong style="color:var(--amber);">Pending Manual Credit</strong>
+            </div>
+        </div>
+
+        <div class="modal-actions">
+            <a id="rcpWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                💬 Send Receipt to Admin on WhatsApp
+            </a>
+            <button type="button" class="btn btn-outline" id="rcpCopyBtn">
+                📋 Copy Payment Reference
+            </button>
+            <button type="button" class="btn btn-outline" data-close-modal="receiptModal">
+                Done
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   CONFIGURATION — REPLACE PAYSTACK_PUBLIC_KEY WITH YOUR LIVE KEY
+   ========================================================= */
+const PAYSTACK_PUBLIC_KEY = "pk_live_REPLACE_WITH_YOUR_PAYSTACK_PUBLIC_KEY"; // e.g. pk_test_... for testing, pk_live_... for live
+const ADMIN_WHATSAPP_NUMBER = "2347075439787"; // 07075439787
+const MIN_ORDER_NGN = 500; // Minimum Naira purchase amount
+
+// Fallback rates used only while Firestore loads or if fields are missing
+const DEFAULT_ORIX_TO_USD_RATE = 0.001; // 1 ORIX = $0.001 USD
+const DEFAULT_USD_TO_NGN_RATE = 1650;   // $1 USD = ₦1,650 NGN
+
+// Preset ORIX Point Bundles
+const POINT_BUNDLES = [
+    { id: "starter",  tier: "Starter Pack",  orix: 1000,   badge: "",             perks: ["Great for game unlocks", "Valid in ORIX App & Market", "Verified manual credit"] },
+    { id: "basic",    tier: "Basic Pack",    orix: 2500,   badge: "",             perks: ["Instant Paystack receipt", "Valid in ORIX App & Market", "Verified manual credit"] },
+    { id: "standard", tier: "Popular Pack",  orix: 5000,   badge: "Most Popular", featured: true, perks: ["Unlocks premium app features", "Spend on ORIX Market orders", "Priority WhatsApp receipt check"] },
+    { id: "pro",      tier: "Pro Pack",      orix: 10000,  badge: "",             perks: ["Ideal for active shoppers", "Valid in ORIX App & Market", "Priority WhatsApp receipt check"] },
+    { id: "elite",    tier: "Elite Pack",    orix: 25000,  badge: "Best Value",   perks: ["High-volume points top-up", "Valid in ORIX App & Market", "Priority WhatsApp receipt check"] },
+    { id: "whale",    tier: "Executive Pack",orix: 50000,  badge: "",             perks: ["Maximum points bundle", "Valid in ORIX App & Market", "Direct admin verification"] }
+];
+
+/* =========================================================
+   FIREBASE INITIALIZATION
+   ========================================================= */
+const firebaseConfig = {
+    apiKey: "AIzaSyBLq1Ok74RTFvgSjqO4lhFAFCNFRlp9WV4",
+    authDomain: "orix-cfb25.firebaseapp.com",
+    projectId: "orix-cfb25",
+    storageBucket: "orix-cfb25.firebasestorage.app",
+    messagingSenderId: "106781722616",
+    appId: "1:106781722616:web:60fc89d033f1949e40380d",
+    measurementId: "G-T7YPRR2H3W"
+};
+
+const APP_CHECK_SITE_KEY = "";
+
+firebase.initializeApp(firebaseConfig);
+
+if (APP_CHECK_SITE_KEY && typeof firebase.appCheck === "function") {
+    try {
+        firebase.appCheck().activate(APP_CHECK_SITE_KEY, true);
+    } catch (err) {
+        console.warn("App Check skipped:", err);
+    }
+}
+
+const analytics = firebase.analytics();
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+/* =========================================================
+   STATE & FORMATTERS
+   ========================================================= */
+const state = {
+    user: null,
+    userName: "",
+    balance: 0,
+    orixToUsdRate: DEFAULT_ORIX_TO_USD_RATE,
+    usdToNgnRate: DEFAULT_USD_TO_NGN_RATE,
+    rateLoaded: false,
+    calcMode: "orix", // "orix" | "ngn"
+    orders: [],
+    lastReceipt: null
+};
+
+let unsubUser = null;
+let unsubFinancials = null;
+let unsubOrders = null;
+
+const ngnFormatter = new Intl.NumberFormat("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usdFormatter = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const intFormatter = new Intl.NumberFormat("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const decFormatter = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const formatNgn = val => `₦${ngnFormatter.format(Number(val) || 0)}`;
+const formatUsd = val => `$${usdFormatter.format(Number(val) || 0)}`;
+const formatOrix = val => {
+    const n = Number(val) || 0;
+    const hasFrac = Math.abs(n - Math.round(n)) > 0.001;
+    return `${hasFrac ? decFormatter.format(n) : intFormatter.format(n)} ORIX`;
+};
+
+const escapeHTML = value =>
+    String(value || "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]);
+
+function getNgnPerOrix() {
+    return state.orixToUsdRate * state.usdToNgnRate;
+}
+
+function calculateFromOrix(orixAmount) {
+    const orix = Math.max(0, Number(orixAmount) || 0);
+    const usd = Math.round(orix * state.orixToUsdRate * 100) / 100;
+    const ngn = Math.ceil(orix * getNgnPerOrix());
+    return { orix: Math.round(orix * 100) / 100, usd, ngn };
+}
+
+function calculateFromNgn(ngnAmount) {
+    const ngn = Math.max(0, Math.round(Number(ngnAmount) || 0));
+    const ngnPerOrix = getNgnPerOrix();
+    const orix = ngnPerOrix > 0 ? Math.floor((ngn / ngnPerOrix) * 100) / 100 : 0;
+    const usd = state.usdToNgnRate > 0 ? Math.round((ngn / state.usdToNgnRate) * 100) / 100 : 0;
+    return { orix, usd, ngn };
+}
+
+function generatePaystackRef(uid) {
+    const shortUid = String(uid || "USR").replace(/[^a-zA-Z0-9]/g, "").slice(0, 6).toUpperCase();
+    const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+    return `ORXBUY-${shortUid}-${Date.now()}-${rand}`;
+}
+
+/* =========================================================
+   UI ELEMENTS & HELPERS
+   ========================================================= */
+const el = {
+    loggedInActions: document.getElementById("loggedInActions"),
+    headerBalance: document.getElementById("headerBalance"),
+    signInBtn: document.getElementById("signInBtn"),
+    signOutBtn: document.getElementById("signOutBtn"),
+    stripSignInBtn: document.getElementById("stripSignInBtn"),
+    accountStatusTitle: document.getElementById("accountStatusTitle"),
+    accountStatusSub: document.getElementById("accountStatusSub"),
+    liveRatePill: document.getElementById("liveRatePill"),
+    packagesGrid: document.getElementById("packagesGrid"),
+    calcInput: document.getElementById("calcInput"),
+    calcInputLabel: document.getElementById("calcInputLabel"),
+    calcWarning: document.getElementById("calcWarning"),
+    quickChips: document.getElementById("quickChips"),
+    buyerEmailDisplay: document.getElementById("buyerEmailDisplay"),
+    buyerUidDisplay: document.getElementById("buyerUidDisplay"),
+    buyerPhone: document.getElementById("buyerPhone"),
+    summaryOrix: document.getElementById("summaryOrix"),
+    summaryUsd: document.getElementById("summaryUsd"),
+    summaryRate: document.getElementById("summaryRate"),
+    summaryNgn: document.getElementById("summaryNgn"),
+    payCustomBtn: document.getElementById("payCustomBtn"),
+    ordersList: document.getElementById("ordersList"),
+    toast: document.getElementById("toast")
+};
+
+function showToast(message) {
+    el.toast.textContent = message;
+    el.toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => {
+        el.toast.classList.remove("show");
+    }, 3800);
+}
+
+function openModal(id) {
+    document.getElementById(id).classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+    document.body.style.overflow = "";
+}
+
+function buildWhatsAppReceiptUrl(order) {
+    const text = [
+        "💎 *ORIX BROKER — PAYSTACK PAYMENT RECEIPT*",
+        `🔖 *Paystack Ref:* ${order.reference}`,
+        `🆔 *Account UID:* ${order.uid}`,
+        `📧 *Account Email:* ${order.email}`,
+        `📱 *Phone:* ${order.phone || "N/A"}`,
+        `💰 *Amount Paid:* ${formatNgn(order.amountNgn)} (${formatUsd(order.usdEquivalent)})`,
+        `🪙 *ORIX Points Purchased:* ${formatOrix(order.orixAmount)}`,
+        `🕒 *Date:* ${order.createdAtReadable || new Date().toLocaleString("en-NG")}`,
+        "",
+        "Please verify my Paystack payment and credit my ORIX Points balance."
+    ].join("\n");
+    return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+function renderRateLabels() {
+    const ngnPerOrix = getNgnPerOrix();
+    const formattedPerOrix = ngnPerOrix >= 1
+        ? `₦${ngnPerOrix.toFixed(2)}`
+        : `₦${ngnPerOrix.toFixed(4)}`;
+
+    el.liveRatePill.textContent = `1 ORIX ≈ ${formattedPerOrix} ($1 = ₦${intFormatter.format(state.usdToNgnRate)})`;
+    el.summaryRate.textContent = `1 ORIX ≈ ${formattedPerOrix}`;
+}
+
+function renderPackages() {
+    const isLoggedIn = Boolean(state.user);
+
+    el.packagesGrid.innerHTML = POINT_BUNDLES.map(pkg => {
+        const calc = calculateFromOrix(pkg.orix);
+        const badgeHtml = pkg.badge
+            ? `<span class="package-badge">${escapeHTML(pkg.badge)}</span>`
+            : "";
+
+        return `
+            <article class="package-card ${pkg.featured ? "featured" : ""}">
+                ${badgeHtml}
+                <div>
+                    <div class="package-tier">${escapeHTML(pkg.tier)}</div>
+                    <div class="package-orix">${formatOrix(pkg.orix)}</div>
+                </div>
+
+                <div class="package-price-box">
+                    <div class="package-ngn">${formatNgn(calc.ngn)}</div>
+                    <div class="package-usd">≈ ${formatUsd(calc.usd)} USD • Manual Admin Credit</div>
+                </div>
+
+                <ul class="package-perks">
+                    ${pkg.perks.map(p => `<li>${escapeHTML(p)}</li>`).join("")}
+                </ul>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    style="width:100%;"
+                    data-buy-bundle="${escapeHTML(pkg.id)}">
+                    ${isLoggedIn ? `Buy with Paystack (${formatNgn(calc.ngn)})` : "Sign In to Buy →"}
+                </button>
+            </article>
+        `;
+    }).join("");
+}
+
+function updateCalculatorSummary() {
+    const rawVal = parseFloat(el.calcInput.value);
+    const calc = state.calcMode === "orix"
+        ? calculateFromOrix(rawVal)
+        : calculateFromNgn(rawVal);
+
+    el.summaryOrix.textContent = formatOrix(calc.orix);
+    el.summaryUsd.textContent = formatUsd(calc.usd);
+    el.summaryNgn.textContent = formatNgn(calc.ngn);
+
+    if (rawVal > 0 && calc.ngn < MIN_ORDER_NGN) {
+        el.calcWarning.textContent = `Minimum order is ${formatNgn(MIN_ORDER_NGN)}. Please increase your amount.`;
+        el.calcWarning.classList.add("show");
+    } else {
+        el.calcWarning.textContent = "";
+        el.calcWarning.classList.remove("show");
+    }
+
+    if (!state.user) {
+        el.payCustomBtn.textContent = "Sign In to Pay with Paystack →";
+    } else if (calc.ngn >= MIN_ORDER_NGN) {
+        el.payCustomBtn.textContent = `Pay ${formatNgn(calc.ngn)} with Paystack →`;
+    } else {
+        el.payCustomBtn.textContent = "Pay with Paystack →";
+    }
+}
+
+function renderOrders() {
+    if (!state.user) {
+        el.ordersList.innerHTML = `
+            <div class="empty-state">
+                <h3>Sign in to view your purchase orders</h3>
+                <p style="margin-top:6px; font-size:12px;">Your Paystack receipts and crediting status will appear here once logged in.</p>
+                <button type="button" class="btn btn-primary" style="margin-top:14px;" onclick="openModal('authModal')">Sign In</button>
+            </div>
+        `;
+        return;
+    }
+
+    if (!state.orders.length) {
+        el.ordersList.innerHTML = `
+            <div class="empty-state">
+                <h3>No ORIX purchase orders yet</h3>
+                <p style="margin-top:6px; font-size:12px;">Choose a bundle above or enter a custom amount to buy ORIX Points with Paystack.</p>
+            </div>
+        `;
+        return;
+    }
+
+    el.ordersList.innerHTML = state.orders.map(order => {
+        const statusUpper = String(order.status || "PENDING").toUpperCase();
+        const badgeClass = statusUpper === "CREDITED" || statusUpper === "APPROVED"
+            ? "credited"
+            : (statusUpper === "REJECTED" ? "rejected" : "pending");
+        const badgeLabel = badgeClass === "credited"
+            ? "Credited ✓"
+            : (badgeClass === "rejected" ? "Declined" : "Pending Credit");
+
+        const dateStr = order.createdAtMillis
+            ? new Date(order.createdAtMillis).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })
+            : (order.createdAtReadable || "Recent");
+
+        return `
+            <div class="order-row">
+                <div>
+                    <div class="order-ref">${escapeHTML(order.reference)}</div>
+                    <div class="order-meta">${escapeHTML(dateStr)}</div>
+                </div>
+                <div>
+                    <div class="order-amount">${formatOrix(order.orixAmount)}</div>
+                    <div class="order-meta">Paid ${formatNgn(order.amountNgn)}</div>
+                </div>
+                <div>
+                    <span class="status-badge ${badgeClass}">${badgeLabel}</span>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-outline" data-view-order="${escapeHTML(order.reference)}">
+                        View Receipt
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function showReceiptModal(order) {
+    state.lastReceipt = order;
+    document.getElementById("rcpRef").textContent = order.reference;
+    document.getElementById("rcpUid").textContent = order.uid;
+    document.getElementById("rcpEmail").textContent = order.email;
+    document.getElementById("rcpNgn").textContent = `${formatNgn(order.amountNgn)} (${formatUsd(order.usdEquivalent)})`;
+    document.getElementById("rcpOrix").textContent = formatOrix(order.orixAmount);
+    document.getElementById("rcpWhatsAppLink").href = buildWhatsAppReceiptUrl(order);
+    openModal("receiptModal");
+}
+
+/* =========================================================
+   PAYSTACK CHECKOUT FLOW (LOGIN REQUIRED)
+   ========================================================= */
+function startPaystackPurchase({ orixAmount, amountNgn, usdEquivalent, bundleLabel }) {
+    const user = auth.currentUser;
+    if (!user) {
+        showToast("Please sign in with your ORIX account first.");
+        openModal("authModal");
+        return;
+    }
+
+    if (!PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY.includes("REPLACE_WITH_YOUR")) {
+        showToast("Paystack public key is not configured yet. Add your pk_live / pk_test key in the script.");
+        return;
+    }
+
+    if (typeof PaystackPop === "undefined") {
+        showToast("Paystack checkout failed to load. Check your internet connection and refresh.");
+        return;
+    }
+
+    const cleanNgn = Math.ceil(Number(amountNgn) || 0);
+    if (cleanNgn < MIN_ORDER_NGN) {
+        showToast(`Minimum purchase is ${formatNgn(MIN_ORDER_NGN)}.`);
+        return;
+    }
+
+    const cleanOrix = Math.round((Number(orixAmount) || 0) * 100) / 100;
+    if (cleanOrix <= 0) {
+        showToast("Enter a valid ORIX Points amount.");
+        return;
+    }
+
+    const phone = el.buyerPhone.value.trim();
+    const reference = generatePaystackRef(user.uid);
+    const amountKobo = cleanNgn * 100;
+
+    const orderDraft = {
+        reference,
+        uid: user.uid,
+        email: user.email || "",
+        userName: state.userName || user.displayName || "ORIX User",
+        phone,
+        bundleLabel: bundleLabel || "Custom Order",
+        orixAmount: cleanOrix,
+        amountNgn: cleanNgn,
+        usdEquivalent: Number(usdEquivalent) || 0,
+        orixToUsdRateUsed: state.orixToUsdRate,
+        usdToNgnRateUsed: state.usdToNgnRate
+    };
+
+    const handler = PaystackPop.setup({
+        key: PAYSTACK_PUBLIC_KEY,
+        email: orderDraft.email,
+        amount: amountKobo,
+        currency: "NGN",
+        ref: reference,
+        metadata: {
+            custom_fields: [
+                { display_name: "ORIX Account UID", variable_name: "orix_uid", value: orderDraft.uid },
+                { display_name: "ORIX Points Ordered", variable_name: "orix_amount", value: String(orderDraft.orixAmount) },
+                { display_name: "Phone Number", variable_name: "phone", value: orderDraft.phone || "N/A" }
+            ]
+        },
+        // Paystack v1 requires a synchronous callback wrapper (not an async function directly)
+        callback: function(response) {
+            handlePaystackSuccess(response, orderDraft);
+        },
+        onClose: function() {
+            showToast("Payment window closed before completion.");
+        }
+    });
+
+    handler.openIframe();
+}
+
+async function handlePaystackSuccess(response, orderDraft) {
+    const finalRef = (response && response.reference) ? response.reference : orderDraft.reference;
+    const nowMillis = Date.now();
+    const readableDate = new Date(nowMillis).toLocaleString("en-NG", {
+        dateStyle: "medium",
+        timeStyle: "medium"
+    });
+
+    const completedOrder = {
+        ...orderDraft,
+        reference: finalRef,
+        paystackStatus: (response && response.status) ? response.status : "success",
+        status: "PENDING",
+        createdAtMillis: nowMillis,
+        createdAtReadable: readableDate
+    };
+
+    // Save locally immediately so the receipt works even if Firestore rules are still being deployed
+    saveLocalOrderFallback(completedOrder);
+
+    try {
+        await db.collection("orix_purchase_orders").doc(finalRef).set({
+            ...completedOrder,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        showToast("Payment confirmed and logged! Awaiting admin credit.");
+    } catch (err) {
+        console.warn("Could not write to orix_purchase_orders (deploy Firestore rules):", err);
+        showToast("Payment confirmed! Tap 'Send Receipt to Admin on WhatsApp' for fast crediting.");
+    }
+
+    try {
+        analytics.logEvent("purchase", {
+            transaction_id: finalRef,
+            currency: "NGN",
+            value: completedOrder.amountNgn
+        });
+    } catch (_) {}
+
+    showReceiptModal(completedOrder);
+    renderOrders();
+}
+
+function saveLocalOrderFallback(order) {
+    try {
+        const key = `orix_broker_orders_${order.uid}`;
+        const existing = JSON.parse(localStorage.getItem(key) || "[]");
+        const filtered = existing.filter(o => o.reference !== order.reference);
+        filtered.unshift(order);
+        localStorage.setItem(key, JSON.stringify(filtered.slice(0, 30)));
+        if (!state.orders.some(o => o.reference === order.reference)) {
+            state.orders = [order, ...state.orders];
+        }
+    } catch (_) {}
+}
+
+function loadLocalOrdersFallback(uid) {
+    try {
+        return JSON.parse(localStorage.getItem(`orix_broker_orders_${uid}`) || "[]");
+    } catch (_) {
+        return [];
+    }
+}
+
+/* =========================================================
+   FIREBASE AUTH & REAL-TIME LISTENERS
+   ========================================================= */
+function detachListeners() {
+    if (unsubUser) { unsubUser(); unsubUser = null; }
+    if (unsubFinancials) { unsubFinancials(); unsubFinancials = null; }
+    if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+}
+
+auth.onAuthStateChanged(user => {
+    detachListeners();
+    state.user = user;
+
+    if (user) {
+        el.loggedInActions.style.display = "flex";
+        el.signInBtn.style.display = "none";
+        el.stripSignInBtn.style.display = "none";
+
+        el.accountStatusTitle.textContent = `Signed in as ${user.email || "ORIX Member"}`;
+        el.accountStatusSub.textContent = `Account UID: ${user.uid} • Purchases will be credited to this account.`;
+        el.buyerEmailDisplay.value = user.email || "";
+        el.buyerUidDisplay.value = user.uid;
+
+        // 1. Listen to user's live ORIX balance
+        unsubUser = db.collection("users").doc(user.uid).onSnapshot(doc => {
+            if (doc.exists) {
+                const data = doc.data() || {};
+                state.balance = Number(data.balance) || 0;
+                state.userName = data.name || "";
+                el.headerBalance.textContent = formatOrix(state.balance);
+            }
+        }, err => console.error("User listener error:", err));
+
+        // 2. Listen to live rates from admin_settings/financials
+        unsubFinancials = db.collection("admin_settings").doc("financials").onSnapshot(doc => {
+            if (doc.exists) {
+                const d = doc.data() || {};
+                const orixRate = Number(d.orixToUsdtRate);
+                const ngnRate = Number(d.usdToNgnRate);
+                if (Number.isFinite(orixRate) && orixRate > 0) state.orixToUsdRate = orixRate;
+                if (Number.isFinite(ngnRate) && ngnRate > 0) state.usdToNgnRate = ngnRate;
+                state.rateLoaded = true;
+                renderRateLabels();
+                renderPackages();
+                updateCalculatorSummary();
+            }
+        }, err => console.warn("Financials listener error:", err));
+
+        // 3. Listen to user's Paystack top-up orders
+        const localCached = loadLocalOrdersFallback(user.uid);
+        state.orders = localCached;
+        renderOrders();
+
+        unsubOrders = db.collection("orix_purchase_orders")
+            .where("uid", "==", user.uid)
+            .onSnapshot(snap => {
+                const remote = snap.docs.map(doc => doc.data());
+                const mergedMap = new Map();
+                localCached.forEach(item => mergedMap.set(item.reference, item));
+                remote.forEach(item => mergedMap.set(item.reference, item));
+                state.orders = Array.from(mergedMap.values())
+                    .sort((a, b) => (Number(b.createdAtMillis) || 0) - (Number(a.createdAtMillis) || 0));
+                renderOrders();
+            }, err => {
+                console.warn("Orders listener skipped (deploy Firestore rules):", err.message);
+            });
+    } else {
+        el.loggedInActions.style.display = "none";
+        el.signInBtn.style.display = "inline-flex";
+        el.stripSignInBtn.style.display = "inline-flex";
+
+        state.balance = 0;
+        state.userName = "";
+        state.orders = [];
+
+        el.headerBalance.textContent = "0 ORIX";
+        el.accountStatusTitle.textContent = "Sign in required to purchase ORIX Points";
+        el.accountStatusSub.textContent = "Log in with the same email and password you use in the ORIX app.";
+        el.buyerEmailDisplay.value = "";
+        el.buyerUidDisplay.value = "";
+
+        renderOrders();
+        openModal("authModal");
+    }
+
+    renderRateLabels();
+    renderPackages();
+    updateCalculatorSummary();
+});
+
+/* =========================================================
+   EVENT LISTENERS
+   ========================================================= */
+el.signInBtn.addEventListener("click", () => openModal("authModal"));
+el.stripSignInBtn.addEventListener("click", () => openModal("authModal"));
+el.signOutBtn.addEventListener("click", async () => {
+    await auth.signOut();
+    showToast("Signed out.");
+});
+
+document.getElementById("mobileMenu").addEventListener("click", () => {
+    document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll("[data-close-modal]").forEach(btn => {
+    btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+});
+
+document.querySelectorAll(".modal-backdrop").forEach(bg => {
+    bg.addEventListener("click", e => {
+        if (e.target === bg) closeModal(bg.id);
+    });
+});
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModal(m.id));
+        document.getElementById("navLinks").classList.remove("open");
+    }
+});
+
+// Login form
+document.getElementById("authForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = document.getElementById("authEmail").value.trim();
+    const pass = document.getElementById("authPassword").value.trim();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const prev = btn.textContent;
+
+    btn.textContent = "Verifying...";
+    btn.disabled = true;
+
+    try {
+        await auth.signInWithEmailAndPassword(email, pass);
+        closeModal("authModal");
+        e.target.reset();
+        showToast("Signed in successfully!");
+    } catch (err) {
+        console.error("Sign in error:", err);
+        showToast("Login failed. Check your ORIX email and password.");
+    } finally {
+        btn.textContent = prev;
+        btn.disabled = false;
+    }
+});
+
+// Bundle button clicks
+el.packagesGrid.addEventListener("click", e => {
+    const btn = e.target.closest("[data-buy-bundle]");
+    if (!btn) return;
+    if (!state.user) {
+        showToast("Please sign in first to buy ORIX Points.");
+        openModal("authModal");
+        return;
+    }
+    const pkg = POINT_BUNDLES.find(p => p.id === btn.dataset.buyBundle);
+    if (!pkg) return;
+
+    const calc = calculateFromOrix(pkg.orix);
+    startPaystackPurchase({
+        orixAmount: calc.orix,
+        amountNgn: calc.ngn,
+        usdEquivalent: calc.usd,
+        bundleLabel: pkg.tier
+    });
+});
+
+// Calculator mode switcher (ORIX vs Naira)
+document.querySelectorAll(".mode-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+        state.calcMode = tab.dataset.mode;
+        document.querySelectorAll(".mode-tab").forEach(t => t.classList.toggle("active", t === tab));
+
+        if (state.calcMode === "orix") {
+            el.calcInputLabel.textContent = "ORIX Points to Purchase *";
+            el.calcInput.placeholder = "e.g. 10000";
+            el.quickChips.innerHTML = `
+                <button type="button" class="quick-chip" data-quick="1000">1,000 ORIX</button>
+                <button type="button" class="quick-chip" data-quick="5000">5,000 ORIX</button>
+                <button type="button" class="quick-chip" data-quick="20000">20,000 ORIX</button>
+                <button type="button" class="quick-chip" data-quick="50000">50,000 ORIX</button>
+            `;
+        } else {
+            el.calcInputLabel.textContent = "Amount to Pay in Naira (₦) *";
+            el.calcInput.placeholder = "e.g. 5000";
+            el.quickChips.innerHTML = `
+                <button type="button" class="quick-chip" data-quick="1000">₦1,000</button>
+                <button type="button" class="quick-chip" data-quick="2500">₦2,500</button>
+                <button type="button" class="quick-chip" data-quick="5000">₦5,000</button>
+                <button type="button" class="quick-chip" data-quick="10000">₦10,000</button>
+            `;
+        }
+        el.calcInput.value = "";
+        updateCalculatorSummary();
+    });
+});
+
+el.quickChips.addEventListener("click", e => {
+    const chip = e.target.closest("[data-quick]");
+    if (!chip) return;
+    el.calcInput.value = chip.dataset.quick;
+    updateCalculatorSummary();
+});
+
+el.calcInput.addEventListener("input", updateCalculatorSummary);
+
+// Custom order submit
+document.getElementById("customBuyForm").addEventListener("submit", e => {
+    e.preventDefault();
+    if (!state.user) {
+        showToast("Please sign in first to buy ORIX Points.");
+        openModal("authModal");
+        return;
+    }
+
+    const rawVal = parseFloat(el.calcInput.value);
+    const calc = state.calcMode === "orix"
+        ? calculateFromOrix(rawVal)
+        : calculateFromNgn(rawVal);
+
+    if (calc.ngn < MIN_ORDER_NGN) {
+        showToast(`Minimum order is ${formatNgn(MIN_ORDER_NGN)}.`);
+        return;
+    }
+
+    startPaystackPurchase({
+        orixAmount: calc.orix,
+        amountNgn: calc.ngn,
+        usdEquivalent: calc.usd,
+        bundleLabel: "Custom Order"
+    });
+});
+
+// Order list receipt clicks
+el.ordersList.addEventListener("click", e => {
+    const btn = e.target.closest("[data-view-order]");
+    if (!btn) return;
+    const order = state.orders.find(o => o.reference === btn.dataset.viewOrder);
+    if (order) showReceiptModal(order);
+});
+
+// Copy reference button
+document.getElementById("rcpCopyBtn").addEventListener("click", async () => {
+    if (!state.lastReceipt) return;
+    try {
+        await navigator.clipboard.writeText(state.lastReceipt.reference);
+        showToast("Paystack reference copied!");
+    } catch (_) {
+        showToast(`Ref: ${state.lastReceipt.reference}`);
+    }
+});
+
+// Initial render
+document.getElementById("year").textContent = new Date().getFullYear();
+renderRateLabels();
+renderPackages();
+updateCalculatorSummary();
+</script>
+
+</body>
+</html>
