@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#080b18">
-<meta name="description" content="Official ORIX Broker — Buy ORIX Points in US Dollars (USD) securely with Paystack for in-app purchases and ORIX Market.">
-<title>ORIX Broker | Buy ORIX Points (USD)</title>
+<meta name="description" content="Official ORIX Broker — Buy ORIX Points priced in USD with instant Paystack checkout for in-app purchases and ORIX Market.">
+<title>ORIX Broker | Buy ORIX Points</title>
 
 <!-- Firebase SDKs (Compat v9.22.1) -->
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
@@ -633,6 +633,15 @@ h1, h2, h3, h4 {
     color: var(--cyan);
 }
 
+.summary-subnote {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
 .security-pill {
     display: flex;
     align-items: flex-start;
@@ -1034,17 +1043,18 @@ footer {
     <div class="container">
         <div class="hero-grid">
             <div>
-                <div class="eyebrow">OFFICIAL ORIX POINTS BROKER • USD ONLY</div>
+                <div class="eyebrow">OFFICIAL ORIX POINTS BROKER</div>
 
                 <h1>
-                    Top Up in Dollars.<br>
+                    Top Up Easily.<br>
                     Buy <span class="gradient-text">ORIX Points.</span>
                 </h1>
 
                 <p>
-                    Purchase ORIX Points strictly in US Dollars (USD) using Paystack Checkout.
-                    Once your dollar payment is confirmed, our team manually credits your ORIX app
-                    account so you can use your points for in-app purchases, games, and ORIX Market orders.
+                    Browse and purchase ORIX Points priced in US Dollars ($). At checkout, your dollar
+                    total is automatically converted to Naira via Paystack (Card, Bank Transfer, USSD,
+                    or OPay). Once confirmed, our team manually credits your ORIX app balance for
+                    in-app purchases, games, and ORIX Market orders.
                 </p>
 
                 <div class="hero-buttons">
@@ -1063,8 +1073,8 @@ footer {
                 </div>
 
                 <div class="art-label one">
-                    <strong>PAYSTACK USD</strong><br>
-                    Visa • Mastercard • USD
+                    <strong>PAYSTACK CHECKOUT</strong><br>
+                    Card • Transfer • USSD
                 </div>
 
                 <div class="art-label two">
@@ -1076,8 +1086,8 @@ footer {
 
         <div class="benefits">
             <div class="benefit">
-                <strong>◇ US Dollar Checkout</strong>
-                All purchases are billed strictly in USD ($) through Paystack.
+                <strong>◇ Transparent USD Pricing</strong>
+                All bundles and custom orders are priced in US Dollars ($) and auto-converted at checkout.
             </div>
             <div class="benefit">
                 <strong>▣ Use Everywhere in ORIX</strong>
@@ -1085,7 +1095,7 @@ footer {
             </div>
             <div class="benefit">
                 <strong>◈ Manual Admin Verification</strong>
-                Every Paystack USD reference is verified and credited directly to your UID.
+                Every Paystack reference is verified and credited directly to your account UID.
             </div>
         </div>
 
@@ -1110,10 +1120,10 @@ footer {
             <div>
                 <div class="eyebrow">QUICK TOP-UP BUNDLES</div>
                 <h2>Choose an <span class="gradient-text">ORIX Bundle.</span></h2>
-                <p>All bundles are priced strictly in US Dollars ($). Sign in first to launch Paystack USD checkout.</p>
+                <p>All bundles are priced in US Dollars ($) and converted automatically to NGN when Paystack opens.</p>
             </div>
-            <div style="font-size:12px; color:var(--muted);">
-                Transaction Currency: US Dollars (USD $)
+            <div style="font-size:12px; color:var(--muted);" id="settlementRateNote">
+                Auto-converts to NGN at Paystack checkout
             </div>
         </div>
 
@@ -1128,7 +1138,7 @@ footer {
             <div>
                 <div class="eyebrow">CUSTOM USD ORDER</div>
                 <h2>Buy Any <span class="gradient-text">Amount.</span></h2>
-                <p>Enter the exact ORIX Points you want or the US Dollar ($) amount you wish to pay.</p>
+                <p>Enter the exact ORIX Points you want or the US Dollar ($) amount you wish to spend.</p>
             </div>
         </div>
 
@@ -1166,7 +1176,7 @@ footer {
 
                     <div class="form-group">
                         <label for="buyerPhone">Phone / WhatsApp Number (for faster verification) *</label>
-                        <input id="buyerPhone" type="tel" maxlength="30" required placeholder="e.g. +1 555 010 2020 or 08012345678">
+                        <input id="buyerPhone" type="tel" maxlength="30" required placeholder="e.g. 08012345678">
                     </div>
 
                     <div class="summary-box">
@@ -1178,25 +1188,25 @@ footer {
                             <span>Applied Broker Rate</span>
                             <strong id="summaryRate">Loading...</strong>
                         </div>
-                        <div class="summary-row">
-                            <span>Billing Currency</span>
-                            <strong>USD ($) Only</strong>
-                        </div>
                         <div class="summary-row highlight">
-                            <span>Total to Pay (Paystack USD)</span>
+                            <span>Order Total (USD)</span>
                             <strong id="summaryUsd">$0.00 USD</strong>
+                        </div>
+                        <div class="summary-subnote">
+                            <span id="summaryFxRate">Checkout FX: $1 = ₦1,650</span>
+                            <span id="summaryNgnCheckout">Paystack Checkout: ₦0.00</span>
                         </div>
                     </div>
 
                     <div class="security-pill">
                         <span>🛡️</span>
                         <span>
-                            <strong>Manual Balance Crediting:</strong> After Paystack confirms your USD payment, your receipt is logged with your UID and Paystack Reference. ORIX Admin verifies the transaction and credits your ORIX Points balance manually.
+                            <strong>Automatic NGN Checkout &amp; Manual Credit:</strong> Paystack automatically charges the Naira equivalent of your USD order so you can pay via Card, Bank Transfer, USSD, or OPay. Once confirmed, ORIX Admin verifies your reference and credits your ORIX Points balance manually.
                         </span>
                     </div>
 
                     <button type="submit" class="btn btn-primary" id="payCustomBtn" style="width:100%; padding:14px;">
-                        Pay in USD with Paystack →
+                        Pay with Paystack →
                     </button>
                 </form>
             </div>
@@ -1204,7 +1214,7 @@ footer {
             <!-- Right: How It Works -->
             <div class="broker-card" id="how-it-works">
                 <div class="eyebrow" style="margin-bottom:10px;">HOW IT WORKS</div>
-                <h3 style="font-size:22px;">Simple 3-Step USD Top-Up</h3>
+                <h3 style="font-size:22px;">Simple 3-Step Top-Up</h3>
                 <p style="font-size:12px; color:var(--muted); margin-top:6px;">
                     Your credited ORIX Points work across both the ORIX mobile app and ORIX Market.
                 </p>
@@ -1221,8 +1231,8 @@ footer {
                     <div class="step-item">
                         <div class="step-num">2</div>
                         <div>
-                            <h4>Pay in US Dollars via Paystack</h4>
-                            <p>Choose a bundle or enter a custom amount, then complete your USD ($) payment using your Visa, Mastercard, or USD-enabled card.</p>
+                            <h4>Complete Payment via Paystack</h4>
+                            <p>Pick a USD bundle or enter a custom dollar amount. Paystack automatically converts the total to NGN so you can pay by Card, Transfer, USSD, or OPay.</p>
                         </div>
                     </div>
 
@@ -1230,13 +1240,13 @@ footer {
                         <div class="step-num">3</div>
                         <div>
                             <h4>Admin Verifies &amp; Credits Your Balance</h4>
-                            <p>Save your Paystack reference or tap <strong>Send Receipt on WhatsApp</strong>. Admin verifies the payment and updates your ORIX Points balance directly.</p>
+                            <p>Save your Paystack reference or tap <strong>Send Receipt on WhatsApp</strong>. Admin verifies the transaction and updates your ORIX Points balance directly.</p>
                         </div>
                     </div>
                 </div>
 
                 <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
-                    Need help with an existing order? Tap <strong>View Receipt</strong> on any order below to resend your reference to ORIX Support.
+                    Need help with an existing payment? Tap <strong>View Receipt</strong> on any order below to resend your reference to ORIX Support.
                 </div>
             </div>
         </div>
@@ -1250,14 +1260,14 @@ footer {
             <div>
                 <div class="eyebrow">ORDER TRACKER</div>
                 <h2>My <span class="gradient-text">Purchase Orders.</span></h2>
-                <p>Track your Paystack USD top-up orders and credit status in real time.</p>
+                <p>Track your Paystack top-up orders and credit status in real time.</p>
             </div>
         </div>
 
         <div class="orders-list" id="ordersList">
             <div class="empty-state">
                 <h3>Sign in to view your purchase orders</h3>
-                <p style="margin-top:6px; font-size:12px;">Your Paystack USD receipts and crediting status will appear here once logged in.</p>
+                <p style="margin-top:6px; font-size:12px;">Your Paystack receipts and crediting status will appear here once logged in.</p>
             </div>
         </div>
     </div>
@@ -1268,7 +1278,7 @@ footer {
 <footer>
     <div class="container footer-inner">
         <div>© <span id="year"></span> ORIX Broker. Part of ORIX Network.</div>
-        <div>All transactions are processed strictly in USD ($) via Paystack. ORIX Points are credited manually after verification.</div>
+        <div>Prices displayed in USD ($) and converted automatically to NGN at Paystack checkout. ORIX Points are credited manually after verification.</div>
     </div>
 </footer>
 
@@ -1306,7 +1316,7 @@ footer {
             <button class="close-btn" data-close-modal="receiptModal" aria-label="Close receipt" type="button">×</button>
         </div>
         <p class="modal-description" id="receiptSubtitle">
-            Your Paystack USD payment succeeded! Our admin will verify this reference and manually credit your ORIX Points balance shortly.
+            Your Paystack payment succeeded! Our admin will verify this reference and manually credit your ORIX Points balance shortly.
         </p>
 
         <div class="receipt-box">
@@ -1323,8 +1333,12 @@ footer {
                 <strong id="rcpEmail">—</strong>
             </div>
             <div class="receipt-line">
-                <span>Amount Paid (USD)</span>
+                <span>Order Value (USD)</span>
                 <strong id="rcpUsd">—</strong>
+            </div>
+            <div class="receipt-line">
+                <span>Paid via Paystack (NGN)</span>
+                <strong id="rcpNgn">—</strong>
             </div>
             <div class="receipt-line">
                 <span>ORIX Points Ordered</span>
@@ -1356,19 +1370,20 @@ footer {
 "use strict";
 
 /* =========================================================
-   CONFIGURATION — REPLACE PAYSTACK_PUBLIC_KEY WITH YOUR KEY
+   CONFIGURATION — LIVE PAYSTACK PUBLIC KEY INTEGRATED
    ========================================================= */
-const PAYSTACK_PUBLIC_KEY = "pk_live_REPLACE_WITH_YOUR_PAYSTACK_PUBLIC_KEY"; // Use pk_test_... for testing, pk_live_... for live
+const PAYSTACK_PUBLIC_KEY = "pk_live_4d8651e8b117674dc0ee15095ca79e1d2bdfef41";
 const ADMIN_WHATSAPP_NUMBER = "2347075439787"; // 07075439787
 const MIN_ORDER_USD = 1.00; // Minimum USD purchase amount ($1.00)
 
-// Fallback rate used only while Firestore loads or if admin_settings/financials is missing
+// Fallback rates used only while Firestore loads or if fields are missing in admin_settings/financials
 const DEFAULT_ORIX_TO_USD_RATE = 0.001; // 1 ORIX = $0.001 USD (1,000 ORIX = $1.00)
+const DEFAULT_USD_TO_NGN_RATE = 1650;   // $1.00 USD = ₦1,650 NGN (synced live from Firestore)
 
-// Preset ORIX Point Bundles (all priced strictly in USD)
+// Preset ORIX Point Bundles (displayed in USD, billed in NGN via Paystack for Moniepoint settlement)
 const POINT_BUNDLES = [
     { id: "starter",  tier: "Starter Pack",   orix: 1000,   badge: "",             perks: ["Great for game unlocks", "Valid in ORIX App & Market", "Verified manual credit"] },
-    { id: "basic",    tier: "Basic Pack",     orix: 2500,   badge: "",             perks: ["Instant Paystack USD receipt", "Valid in ORIX App & Market", "Verified manual credit"] },
+    { id: "basic",    tier: "Basic Pack",     orix: 2500,   badge: "",             perks: ["Instant Paystack receipt", "Valid in ORIX App & Market", "Verified manual credit"] },
     { id: "standard", tier: "Popular Pack",   orix: 5000,   badge: "Most Popular", featured: true, perks: ["Unlocks premium app features", "Spend on ORIX Market orders", "Priority WhatsApp receipt check"] },
     { id: "pro",      tier: "Pro Pack",       orix: 10000,  badge: "",             perks: ["Ideal for active shoppers", "Valid in ORIX App & Market", "Priority WhatsApp receipt check"] },
     { id: "elite",    tier: "Elite Pack",     orix: 25000,  badge: "Best Value",   perks: ["High-volume points top-up", "Valid in ORIX App & Market", "Priority WhatsApp receipt check"] },
@@ -1405,13 +1420,14 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 /* =========================================================
-   STATE & FORMATTERS (USD ONLY)
+   STATE & FORMATTERS (USD DISPLAY -> NGN PAYSTACK BILLING)
    ========================================================= */
 const state = {
     user: null,
     userName: "",
     balance: 0,
     orixToUsdRate: DEFAULT_ORIX_TO_USD_RATE,
+    usdToNgnRate: DEFAULT_USD_TO_NGN_RATE,
     rateLoaded: false,
     calcMode: "orix", // "orix" | "usd"
     orders: [],
@@ -1423,10 +1439,12 @@ let unsubFinancials = null;
 let unsubOrders = null;
 
 const usdFormatter = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ngnFormatter = new Intl.NumberFormat("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const intFormatter = new Intl.NumberFormat("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 const decFormatter = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const formatUsd = val => `$${usdFormatter.format(Number(val) || 0)}`;
+const formatNgn = val => `₦${ngnFormatter.format(Number(val) || 0)}`;
 const formatOrix = val => {
     const n = Number(val) || 0;
     const hasFrac = Math.abs(n - Math.round(n)) > 0.001;
@@ -1445,19 +1463,21 @@ const escapeHTML = value =>
 function calculateFromOrix(orixAmount) {
     const orix = Math.max(0, Number(orixAmount) || 0);
     const usd = Math.ceil(orix * state.orixToUsdRate * 100) / 100;
-    return { orix: Math.round(orix * 100) / 100, usd };
+    const ngn = Math.ceil(usd * state.usdToNgnRate);
+    return { orix: Math.round(orix * 100) / 100, usd, ngn };
 }
 
 function calculateFromUsd(usdAmount) {
     const usd = Math.max(0, Math.round((Number(usdAmount) || 0) * 100) / 100);
     const orix = state.orixToUsdRate > 0 ? Math.floor((usd / state.orixToUsdRate) * 100) / 100 : 0;
-    return { orix, usd };
+    const ngn = Math.ceil(usd * state.usdToNgnRate);
+    return { orix, usd, ngn };
 }
 
 function generatePaystackRef(uid) {
     const shortUid = String(uid || "USR").replace(/[^a-zA-Z0-9]/g, "").slice(0, 6).toUpperCase();
     const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
-    return `ORXUSD-${shortUid}-${Date.now()}-${rand}`;
+    return `ORXBUY-${shortUid}-${Date.now()}-${rand}`;
 }
 
 /* =========================================================
@@ -1472,6 +1492,7 @@ const el = {
     accountStatusTitle: document.getElementById("accountStatusTitle"),
     accountStatusSub: document.getElementById("accountStatusSub"),
     liveRatePill: document.getElementById("liveRatePill"),
+    settlementRateNote: document.getElementById("settlementRateNote"),
     packagesGrid: document.getElementById("packagesGrid"),
     calcInput: document.getElementById("calcInput"),
     calcInputLabel: document.getElementById("calcInputLabel"),
@@ -1483,6 +1504,8 @@ const el = {
     summaryOrix: document.getElementById("summaryOrix"),
     summaryRate: document.getElementById("summaryRate"),
     summaryUsd: document.getElementById("summaryUsd"),
+    summaryFxRate: document.getElementById("summaryFxRate"),
+    summaryNgnCheckout: document.getElementById("summaryNgnCheckout"),
     payCustomBtn: document.getElementById("payCustomBtn"),
     ordersList: document.getElementById("ordersList"),
     toast: document.getElementById("toast")
@@ -1508,17 +1531,20 @@ function closeModal(id) {
 }
 
 function buildWhatsAppReceiptUrl(order) {
+    const usdVal = order.amountUsd !== undefined ? order.amountUsd : (order.usdEquivalent || 0);
+    const ngnVal = order.amountNgn || Math.ceil(usdVal * state.usdToNgnRate);
     const text = [
-        "💎 *ORIX BROKER — PAYSTACK USD RECEIPT*",
+        "💎 *ORIX BROKER — PAYSTACK PAYMENT RECEIPT*",
         `🔖 *Paystack Ref:* ${order.reference}`,
         `🆔 *Account UID:* ${order.uid}`,
         `📧 *Account Email:* ${order.email}`,
         `📱 *Phone:* ${order.phone || "N/A"}`,
-        `💵 *Amount Paid:* ${formatUsd(order.amountUsd)} USD`,
+        `💵 *Order Value (USD):* ${formatUsd(usdVal)} USD`,
+        `💳 *Paid via Paystack (NGN):* ${formatNgn(ngnVal)}`,
         `🪙 *ORIX Points Purchased:* ${formatOrix(order.orixAmount)}`,
-        `🕒 *Date:* ${order.createdAtReadable || new Date().toLocaleString("en-US")}`,
+        `🕒 *Date:* ${order.createdAtReadable || new Date().toLocaleString("en-NG")}`,
         "",
-        "Please verify my Paystack USD payment and credit my ORIX Points balance."
+        "Please verify my Paystack payment and credit my ORIX Points balance."
     ].join("\n");
     return `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
@@ -1530,6 +1556,8 @@ function renderRateLabels() {
     const rateText = `1 ORIX = ${formatRateUsd(state.orixToUsdRate)} USD`;
     el.liveRatePill.textContent = rateText;
     el.summaryRate.textContent = rateText;
+    el.summaryFxRate.textContent = `Checkout FX: $1 = ₦${intFormatter.format(state.usdToNgnRate)}`;
+    el.settlementRateNote.textContent = `Priced in USD ($) • Checkout rate: $1 = ₦${intFormatter.format(state.usdToNgnRate)}`;
 }
 
 function renderPackages() {
@@ -1551,7 +1579,7 @@ function renderPackages() {
 
                 <div class="package-price-box">
                     <div class="package-usd-main">${formatUsd(calc.usd)} USD</div>
-                    <div class="package-sub">Billed in US Dollars • Manual Admin Credit</div>
+                    <div class="package-sub">Auto-converts to NGN at Paystack checkout</div>
                 </div>
 
                 <ul class="package-perks">
@@ -1563,7 +1591,7 @@ function renderPackages() {
                     class="btn btn-primary"
                     style="width:100%;"
                     data-buy-bundle="${escapeHTML(pkg.id)}">
-                    ${isLoggedIn ? `Pay ${formatUsd(calc.usd)} USD →` : "Sign In to Buy →"}
+                    ${isLoggedIn ? `Buy Now (${formatUsd(calc.usd)}) →` : "Sign In to Buy →"}
                 </button>
             </article>
         `;
@@ -1578,6 +1606,7 @@ function updateCalculatorSummary() {
 
     el.summaryOrix.textContent = formatOrix(calc.orix);
     el.summaryUsd.textContent = `${formatUsd(calc.usd)} USD`;
+    el.summaryNgnCheckout.textContent = `Paystack Checkout: ${formatNgn(calc.ngn)}`;
 
     if (rawVal > 0 && calc.usd < MIN_ORDER_USD) {
         el.calcWarning.textContent = `Minimum purchase is ${formatUsd(MIN_ORDER_USD)} USD. Please increase your amount.`;
@@ -1588,11 +1617,11 @@ function updateCalculatorSummary() {
     }
 
     if (!state.user) {
-        el.payCustomBtn.textContent = "Sign In to Pay in USD →";
+        el.payCustomBtn.textContent = "Sign In to Pay with Paystack →";
     } else if (calc.usd >= MIN_ORDER_USD) {
-        el.payCustomBtn.textContent = `Pay ${formatUsd(calc.usd)} USD with Paystack →`;
+        el.payCustomBtn.textContent = `Pay ${formatUsd(calc.usd)} (${formatNgn(calc.ngn)}) via Paystack →`;
     } else {
-        el.payCustomBtn.textContent = "Pay in USD with Paystack →";
+        el.payCustomBtn.textContent = "Pay with Paystack →";
     }
 }
 
@@ -1601,7 +1630,7 @@ function renderOrders() {
         el.ordersList.innerHTML = `
             <div class="empty-state">
                 <h3>Sign in to view your purchase orders</h3>
-                <p style="margin-top:6px; font-size:12px;">Your Paystack USD receipts and crediting status will appear here once logged in.</p>
+                <p style="margin-top:6px; font-size:12px;">Your Paystack receipts and crediting status will appear here once logged in.</p>
                 <button type="button" class="btn btn-primary" style="margin-top:14px;" onclick="openModal('authModal')">Sign In</button>
             </div>
         `;
@@ -1612,7 +1641,7 @@ function renderOrders() {
         el.ordersList.innerHTML = `
             <div class="empty-state">
                 <h3>No ORIX purchase orders yet</h3>
-                <p style="margin-top:6px; font-size:12px;">Choose a bundle above or enter a custom USD amount to buy ORIX Points with Paystack.</p>
+                <p style="margin-top:6px; font-size:12px;">Choose a USD bundle above or enter a custom amount to buy ORIX Points with Paystack.</p>
             </div>
         `;
         return;
@@ -1628,10 +1657,11 @@ function renderOrders() {
             : (badgeClass === "rejected" ? "Declined" : "Pending Credit");
 
         const dateStr = order.createdAtMillis
-            ? new Date(order.createdAtMillis).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })
+            ? new Date(order.createdAtMillis).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })
             : (order.createdAtReadable || "Recent");
 
         const displayUsd = order.amountUsd !== undefined ? order.amountUsd : (order.usdEquivalent || 0);
+        const ngnNote = order.amountNgn ? ` (${formatNgn(order.amountNgn)})` : "";
 
         return `
             <div class="order-row">
@@ -1641,7 +1671,7 @@ function renderOrders() {
                 </div>
                 <div>
                     <div class="order-amount">${formatOrix(order.orixAmount)}</div>
-                    <div class="order-meta">Paid ${formatUsd(displayUsd)} USD</div>
+                    <div class="order-meta">Order: ${formatUsd(displayUsd)} USD${escapeHTML(ngnNote)}</div>
                 </div>
                 <div>
                     <span class="status-badge ${badgeClass}">${badgeLabel}</span>
@@ -1659,17 +1689,23 @@ function renderOrders() {
 function showReceiptModal(order) {
     state.lastReceipt = order;
     const displayUsd = order.amountUsd !== undefined ? order.amountUsd : (order.usdEquivalent || 0);
+    const displayNgn = order.amountNgn || Math.ceil(displayUsd * state.usdToNgnRate);
     document.getElementById("rcpRef").textContent = order.reference;
     document.getElementById("rcpUid").textContent = order.uid;
     document.getElementById("rcpEmail").textContent = order.email;
     document.getElementById("rcpUsd").textContent = `${formatUsd(displayUsd)} USD`;
+    document.getElementById("rcpNgn").textContent = formatNgn(displayNgn);
     document.getElementById("rcpOrix").textContent = formatOrix(order.orixAmount);
-    document.getElementById("rcpWhatsAppLink").href = buildWhatsAppReceiptUrl({ ...order, amountUsd: displayUsd });
+    document.getElementById("rcpWhatsAppLink").href = buildWhatsAppReceiptUrl({
+        ...order,
+        amountUsd: displayUsd,
+        amountNgn: displayNgn
+    });
     openModal("receiptModal");
 }
 
 /* =========================================================
-   PAYSTACK USD CHECKOUT FLOW (LOGIN REQUIRED)
+   PAYSTACK NGN CHECKOUT FLOW (USD DISPLAY -> AUTO NGN BILLING)
    ========================================================= */
 function startPaystackPurchase({ orixAmount, amountUsd, bundleLabel }) {
     const user = auth.currentUser;
@@ -1680,7 +1716,7 @@ function startPaystackPurchase({ orixAmount, amountUsd, bundleLabel }) {
     }
 
     if (!PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY.includes("REPLACE_WITH_YOUR")) {
-        showToast("Paystack public key is not configured yet. Add your pk_live / pk_test key in the script.");
+        showToast("Paystack public key is not configured yet.");
         return;
     }
 
@@ -1701,9 +1737,12 @@ function startPaystackPurchase({ orixAmount, amountUsd, bundleLabel }) {
         return;
     }
 
+    // Automatically convert USD order total to NGN for Paystack (settles directly to Moniepoint)
+    const cleanNgn = Math.ceil(cleanUsd * state.usdToNgnRate);
+    const amountKobo = Math.round(cleanNgn * 100);
+
     const phone = el.buyerPhone.value.trim();
     const reference = generatePaystackRef(user.uid);
-    const amountCents = Math.round(cleanUsd * 100); // Paystack USD subunit is cents
 
     const orderDraft = {
         reference,
@@ -1712,24 +1751,28 @@ function startPaystackPurchase({ orixAmount, amountUsd, bundleLabel }) {
         userName: state.userName || user.displayName || "ORIX User",
         phone,
         bundleLabel: bundleLabel || "Custom USD Order",
-        currency: "USD",
+        displayCurrency: "USD",
+        currency: "NGN",
         orixAmount: cleanOrix,
         amountUsd: cleanUsd,
-        amountCents,
-        orixToUsdRateUsed: state.orixToUsdRate
+        amountNgn: cleanNgn,
+        amountKobo,
+        orixToUsdRateUsed: state.orixToUsdRate,
+        usdToNgnRateUsed: state.usdToNgnRate
     };
 
     const handler = PaystackPop.setup({
         key: PAYSTACK_PUBLIC_KEY,
         email: orderDraft.email,
-        amount: amountCents,
-        currency: "USD",
+        amount: amountKobo,
+        currency: "NGN",
         ref: reference,
         metadata: {
             custom_fields: [
                 { display_name: "ORIX Account UID", variable_name: "orix_uid", value: orderDraft.uid },
                 { display_name: "ORIX Points Ordered", variable_name: "orix_amount", value: String(orderDraft.orixAmount) },
-                { display_name: "Amount (USD)", variable_name: "amount_usd", value: formatUsd(cleanUsd) },
+                { display_name: "Order Value (USD)", variable_name: "amount_usd", value: formatUsd(cleanUsd) },
+                { display_name: "FX Rate Used", variable_name: "usd_to_ngn_rate", value: String(state.usdToNgnRate) },
                 { display_name: "Phone Number", variable_name: "phone", value: orderDraft.phone || "N/A" }
             ]
         },
@@ -1747,7 +1790,7 @@ function startPaystackPurchase({ orixAmount, amountUsd, bundleLabel }) {
 async function handlePaystackSuccess(response, orderDraft) {
     const finalRef = (response && response.reference) ? response.reference : orderDraft.reference;
     const nowMillis = Date.now();
-    const readableDate = new Date(nowMillis).toLocaleString("en-US", {
+    const readableDate = new Date(nowMillis).toLocaleString("en-NG", {
         dateStyle: "medium",
         timeStyle: "medium"
     });
@@ -1769,17 +1812,17 @@ async function handlePaystackSuccess(response, orderDraft) {
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        showToast("USD payment confirmed and logged! Awaiting admin credit.");
+        showToast("Payment confirmed and logged! Awaiting admin credit.");
     } catch (err) {
         console.warn("Could not write to orix_purchase_orders (check Firestore rules):", err);
-        showToast("USD payment confirmed! Tap 'Send Receipt to Admin on WhatsApp' for fast crediting.");
+        showToast("Payment confirmed! Tap 'Send Receipt to Admin on WhatsApp' for fast crediting.");
     }
 
     try {
         analytics.logEvent("purchase", {
             transaction_id: finalRef,
-            currency: "USD",
-            value: completedOrder.amountUsd
+            currency: "NGN",
+            value: completedOrder.amountNgn
         });
     } catch (_) {}
 
@@ -1789,7 +1832,7 @@ async function handlePaystackSuccess(response, orderDraft) {
 
 function saveLocalOrderFallback(order) {
     try {
-        const key = `orix_broker_usd_orders_${order.uid}`;
+        const key = `orix_broker_orders_${order.uid}`;
         const existing = JSON.parse(localStorage.getItem(key) || "[]");
         const filtered = existing.filter(o => o.reference !== order.reference);
         filtered.unshift(order);
@@ -1802,7 +1845,7 @@ function saveLocalOrderFallback(order) {
 
 function loadLocalOrdersFallback(uid) {
     try {
-        return JSON.parse(localStorage.getItem(`orix_broker_usd_orders_${uid}`) || "[]");
+        return JSON.parse(localStorage.getItem(`orix_broker_orders_${uid}`) || "[]");
     } catch (_) {
         return [];
     }
@@ -1841,13 +1884,17 @@ auth.onAuthStateChanged(user => {
             }
         }, err => console.error("User listener error:", err));
 
-        // 2. Listen to live USD rate from admin_settings/financials
+        // 2. Listen to live USD & NGN rates from admin_settings/financials
         unsubFinancials = db.collection("admin_settings").doc("financials").onSnapshot(doc => {
             if (doc.exists) {
                 const d = doc.data() || {};
                 const orixRate = Number(d.orixToUsdtRate);
+                const ngnRate = Number(d.usdToNgnRate);
                 if (Number.isFinite(orixRate) && orixRate > 0) {
                     state.orixToUsdRate = orixRate;
+                }
+                if (Number.isFinite(ngnRate) && ngnRate > 0) {
+                    state.usdToNgnRate = ngnRate;
                 }
                 state.rateLoaded = true;
                 renderRateLabels();
@@ -1856,7 +1903,7 @@ auth.onAuthStateChanged(user => {
             }
         }, err => console.warn("Financials listener error:", err));
 
-        // 3. Listen to user's Paystack USD purchase orders
+        // 3. Listen to user's Paystack purchase orders
         const localCached = loadLocalOrdersFallback(user.uid);
         state.orders = localCached;
         renderOrders();
@@ -1990,7 +2037,7 @@ document.querySelectorAll(".mode-tab").forEach(tab => {
                 <button type="button" class="quick-chip" data-quick="50000">50,000 ORIX</button>
             `;
         } else {
-            el.calcInputLabel.textContent = "Amount to Pay in US Dollars ($) *";
+            el.calcInputLabel.textContent = "Amount in US Dollars ($) *";
             el.calcInput.placeholder = "e.g. 10.00";
             el.quickChips.innerHTML = `
                 <button type="button" class="quick-chip" data-quick="5">$5.00</button>
