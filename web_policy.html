@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrixWeb Terms of Service &amp; Marketer Policy — Orix Revolution</title>
+  <meta name="description" content="Official Terms of Service, pricing schedule, monthly renewal terms, advertisement guidelines, and refund policy for OrixWeb and ORIX Market." />
+  <meta name="theme-color" content="#080B18" />
+  <style>
+    :root {
+      --bg: #080b18;
+      --bg-deep: #050711;
+      --panel: #10162b;
+      --panel-2: #151d36;
+      --border: rgba(140, 166, 255, 0.16);
+      --orange: #ff7a00;
+      --orange-soft: rgba(255, 122, 0, 0.16);
+      --cyan: #38e8ff;
+      --cyan-soft: rgba(56, 232, 255, 0.14);
+      --success: #25d366;
+      --warning: #ffb74d;
+      --danger: #ff879c;
+      --text: #f4f7ff;
+      --muted: #9ba8c5;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 122, 0, 0.12), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(56, 232, 255, 0.10), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 11, 24, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff7a00, #ffb347);
+      display: grid;
+      place-items: center;
+      color: #090d1a;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 4px 16px rgba(255, 122, 0, 0.35);
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-pill:hover {
+      text-decoration: none;
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill.primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, #141c38, #0d1226);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 122, 0, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 122, 0, 0.45);
+      color: #ff9e44;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.8vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 760px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .meta-chip {
+      background: rgba(8, 11, 24, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .meta-chip strong {
+      color: var(--text);
+    }
+
+    /* Quick Nav */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .toc a {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .toc a:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      text-decoration: none;
+    }
+
+    /* Policy Cards */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-num {
+      display: inline-grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 232, 255, 0.35);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .card p {
+      color: #d6def0;
+      font-size: 0.93rem;
+      margin-bottom: 10px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin: 8px 0 10px;
+    }
+
+    .card li {
+      color: #d6def0;
+      font-size: 0.92rem;
+      margin-bottom: 7px;
+    }
+
+    .card li strong {
+      color: #ffffff;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .callout.warn {
+      background: rgba(255, 183, 77, 0.10);
+      border: 1px solid rgba(255, 183, 77, 0.38);
+      color: #ffe2b3;
+    }
+
+    .callout.info {
+      background: rgba(56, 232, 255, 0.09);
+      border: 1px solid rgba(56, 232, 255, 0.35);
+      color: #ccf7ff;
+    }
+
+    .callout.success {
+      background: rgba(37, 211, 102, 0.10);
+      border: 1px solid rgba(37, 211, 102, 0.38);
+      color: #bdf7d1;
+    }
+
+    /* Responsive Pricing Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-deep);
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--panel-2);
+      color: var(--cyan);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td strong {
+      color: #ffffff;
+    }
+
+    .price-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--orange-soft);
+      color: #ffab5e;
+      font-weight: 800;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .price-tag.cyan {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .contact-item {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .contact-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 22px 18px;
+      }
+      .card {
+        padding: 18px 16px;
+      }
+      .topbar-inner {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">O</div>
+        <div>ORIX<span>WEB</span> POLICY</div>
+      </div>
+      <div class="top-actions">
+        <a class="btn-pill" href="https://orixrevolution.site/privacy">Privacy</a>
+        <a class="btn-pill primary" href="https://orixrevolution.site/buy">Top Up ORIX</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow">OrixWeb &amp; ORIX Market Legal Agreement</span>
+      <h1>OrixWeb Terms of Service</h1>
+      <p>
+        These Terms of Service govern your use of <strong>OrixWeb</strong> (website creation, hosting, custom domains,
+        and Website Manager tools), <strong>ORIX Market Uploads</strong>, and the <strong>ORIX Advertisement Center</strong>
+        operated by <strong>DEXTIMANI DIGITAL SERVICES</strong> under the Orix Revolution ecosystem. By checking
+        <em>"I agree to the OrixWeb Terms of Service"</em> inside the Orix app, you agree to the pricing, billing,
+        content, and moderation terms below.
+      </p>
+      <div class="meta-strip">
+        <div class="meta-chip"><strong>Effective Date:</strong> December 17, 2026</div>
+        <div class="meta-chip"><strong>Service URL:</strong> orixrevolution.site/web_policy</div>
+        <div class="meta-chip"><strong>Operator:</strong> Dextimani Digital Services</div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation -->
+    <nav class="toc" aria-label="Policy sections">
+      <a href="#pricing">Fee Schedule</a>
+      <a href="#eligibility">1. Eligibility</a>
+      <a href="#website-creation">2. Website Setup</a>
+      <a href="#subscription">3. Monthly Renewal</a>
+      <a href="#custom-domain">4. Custom Domains</a>
+      <a href="#publishing">5. Website Publishing</a>
+      <a href="#market-uploads">6. Market Uploads</a>
+      <a href="#adverts">7. Advert Orders</a>
+      <a href="#moderation">8. Content &amp; Refunds</a>
+      <a href="#contact">9. Contact</a>
+    </nav>
+
+    <!-- Pricing Table -->
+    <section class="card" id="pricing">
+      <h2><span class="sec-num">$</span> Complete OrixWeb &amp; Marketer Fee Schedule</h2>
+      <p>
+        Fees denominated in USD are automatically converted to ORIX at checkout using the live exchange rate configured
+        in the Orix Revolution platform (<code>orixToUsdtRate</code>). All fees are debited atomically from your
+        Orix wallet balance upon confirmation.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Service / Feature</th>
+              <th>Fee</th>
+              <th>Billing Cycle</th>
+              <th>Key Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>OrixWeb Website Creation</strong></td>
+              <td><span class="price-tag">30,000 ORIX</span></td>
+              <td>One-Time Setup</td>
+              <td>Includes custom design setup, unique slug lock, and your first 30 days of active hosting.</td>
+            </tr>
+            <tr>
+              <td><strong>Monthly Website Maintenance</strong></td>
+              <td><span class="price-tag">10,000 ORIX</span></td>
+              <td>Every 30 Days</td>
+              <td>Auto-deducted from your ORIX balance. Insufficient balance locks Website Manager until renewed.</td>
+            </tr>
+            <tr>
+              <td><strong>In-App Order Receiving</strong></td>
+              <td><span class="price-tag">+10,000 ORIX</span></td>
+              <td>One-Time Upgrade</td>
+              <td>Optional upgrade to receive and manage orders inside the Orix app (WhatsApp orders are included free).</td>
+            </tr>
+            <tr>
+              <td><strong>Custom Domain Upgrade</strong></td>
+              <td><span class="price-tag cyan">$40 in ORIX</span></td>
+              <td>One-Time Upgrade</td>
+              <td>Connect a custom domain during initial setup or anytime later via the <strong>Update URL</strong> button.</td>
+            </tr>
+            <tr>
+              <td><strong>Publish to Own Website</strong></td>
+              <td><span class="price-tag cyan">$0.10 in ORIX</span></td>
+              <td>Per Upload (or Ad)</td>
+              <td>Publish products, services, or blog/video posts. Alternatively, opt in to watch a Rewarded Ad for a free upload pass.</td>
+            </tr>
+            <tr>
+              <td><strong>Cross-Post to ORIX Website</strong></td>
+              <td><span class="price-tag cyan">+$0.50 in ORIX</span></td>
+              <td>Optional Per Upload</td>
+              <td>Optional add-on during website publishing to also feature your item on the official ORIX website.</td>
+            </tr>
+            <tr>
+              <td><strong>ORIX Market Upload Request</strong></td>
+              <td><span class="price-tag cyan">$0.50 in ORIX</span></td>
+              <td>Per Upload</td>
+              <td>Manual submission to ORIX Admin for publishing to ORIX Market &amp; ORIX website (no website required).</td>
+            </tr>
+            <tr>
+              <td><strong>Advert — News Placement</strong></td>
+              <td><span class="price-tag">10,000 ORIX / day</span></td>
+              <td>Prepaid (1–30 Days)</td>
+              <td>Featured inside the Orix News feed upon Admin approval.</td>
+            </tr>
+            <tr>
+              <td><strong>Advert — Pop-Up Placement</strong></td>
+              <td><span class="price-tag">30,000 ORIX / day</span></td>
+              <td>Prepaid (1–30 Days)</td>
+              <td>Centered transparent PNG promotional pop-up upon Admin approval.</td>
+            </tr>
+            <tr>
+              <td><strong>Advert — Banner Placement</strong></td>
+              <td><span class="price-tag">50,000 ORIX / day</span></td>
+              <td>Prepaid (1–30 Days)</td>
+              <td>Prime dashboard banner slot upon Admin approval.</td>
+            </tr>
+            <tr>
+              <td><strong>Advert — Bonus Task Placement</strong></td>
+              <td><span class="price-tag">50,000 ORIX / day</span></td>
+              <td>Prepaid (1–30 Days)</td>
+              <td>Promoted web link listed in Bonus Tasks upon Admin approval.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 1 -->
+    <section class="card" id="eligibility">
+      <h2><span class="sec-num">1</span> Eligibility &amp; Business Profile Requirements</h2>
+      <ul>
+        <li><strong>Verified Account:</strong> You must hold an active Orix Revolution account with approved identity verification (KYC) and a completed ORIX Business Profile before using marketer tools.</li>
+        <li><strong>Accurate Business Details:</strong> You are solely responsible for providing accurate business names, contact emails, phone lines, WhatsApp numbers, social handles, and location details.</li>
+        <li><strong>Opting Out of Website Creation:</strong> Creating an OrixWeb website is optional. Marketers who opt out retain permanent access to <strong>Upload to ORIX Market ($0.50/upload)</strong> and the <strong>Advertisement Center</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="card" id="website-creation">
+      <h2><span class="sec-num">2</span> OrixWeb Website Creation &amp; Name Reservation</h2>
+      <ul>
+        <li><strong>Setup Fee (30,000 ORIX):</strong> Submitting a website application immediately debits <strong>30,000 ORIX</strong> (plus any selected upgrades) and queues your site build for the OrixWeb team.</li>
+        <li><strong>Unique Website Name (Slug):</strong> Website names are checked live against our database and reserved on a first-come, first-served basis. Reserved system keywords, offensive terms, and trademark-infringing names are prohibited.</li>
+        <li><strong>Branding &amp; Media Assets:</strong> Marketers supply up to 4 brand colors, a cropped PNG logo, a cropped hero banner (each automatically optimized under 500 KB), site title, tags, footer text, animation/design preferences, and contact information.</li>
+        <li><strong>Order Routing:</strong> By default, customer inquiries and orders route to your provided WhatsApp number. Selecting the optional <strong>+10,000 ORIX</strong> upgrade enables direct in-app order receiving.</li>
+      </ul>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="card" id="subscription">
+      <h2><span class="sec-num">3</span> Monthly Maintenance Subscription (10,000 ORIX)</h2>
+      <p>
+        Every active OrixWeb website carries a recurring maintenance and hosting fee of <strong>10,000 ORIX every 30 days</strong>,
+        beginning 30 days after your initial website setup.
+      </p>
+      <ul>
+        <li><strong>Automatic Deduction:</strong> On each 30-day renewal date, the system automatically deducts <strong>10,000 ORIX</strong> from your ORIX balance to keep your website and Website Manager active without interruption.</li>
+        <li><strong>Insufficient Balance Lockout:</strong> If your ORIX balance is below 10,000 ORIX at renewal time, your subscription status switches to <strong>Expired</strong>. Tapping <strong>Website Manager</strong> will display: <em>"Sorry, you need to renew your subscription with Orix coins."</em> along with an option to <strong>Buy</strong> ORIX or renew immediately once funded.</li>
+        <li><strong>Data Retention:</strong> Expired website items remain stored during a reasonable grace window so you can restore full management immediately upon renewing your subscription. Prolonged non-renewal exceeding 90 days may result in archival or release of your reserved slug.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Important:</strong> Maintain at least <strong>10,000 ORIX</strong> in your wallet before your renewal date (shown inside Website Manager) to prevent temporary suspension of management access.
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="card" id="custom-domain">
+      <h2><span class="sec-num">4</span> Custom Domains &amp; Update URL</h2>
+      <ul>
+        <li><strong>One-Time Upgrade ($40 in ORIX):</strong> You may upgrade from your default <code>orixrevolution.site/&lt;name&gt;</code> address to a custom domain either during initial website setup or anytime later via the <strong>Update URL</strong> button in Website Manager.</li>
+        <li><strong>Domain Updates:</strong> Once your $40 custom domain upgrade is paid, you can update your connected website URL through Website Manager whenever you change or migrate domains.</li>
+        <li><strong>Domain Compliance:</strong> Custom domains must comply with registrar rules, SSL requirements, and valid HTTPS formatting. Annual third-party domain registrar renewals (if purchased externally) remain the responsibility of the domain owner unless explicitly covered in a separate agreement.</li>
+      </ul>
+    </section>
+
+    <!-- Section 5 -->
+    <section class="card" id="publishing">
+      <h2><span class="sec-num">5</span> Website Content Publishing &amp; Optional Rewarded Ad Pass</h2>
+      <p>
+        With an active OrixWeb subscription, you can upload and delete content on your website at any time—either
+        <strong>Goods &amp; Services</strong> (price, descriptions, specs, links, card design, cropped photos) or
+        <strong>Blog &amp; Media Posts</strong> (article text, images, and video URLs).
+      </p>
+      <ul>
+        <li><strong>Standard Publishing Fee:</strong> Each upload costs <strong>$0.10 worth of ORIX</strong>.</li>
+        <li><strong>Optional Rewarded Ad Upload Pass:</strong> As a voluntary alternative to paying $0.10 in ORIX, you may opt in to watch a full rewarded video advertisement to earn a single-use, non-transferable publishing pass for that upload. Watching an ad never awards withdrawable coins or cash value.</li>
+        <li><strong>Cross-Posting to ORIX Website:</strong> During upload, you may optionally pay an extra <strong>$0.50 worth of ORIX</strong> to also submit the item for display on the official ORIX website.</li>
+        <li><strong>Content Deletion:</strong> You may delete your own website items at any time from Website Manager. Publishing fees for deleted items are non-refundable.</li>
+      </ul>
+    </section>
+
+    <!-- Section 6 -->
+    <section class="card" id="market-uploads">
+      <h2><span class="sec-num">6</span> ORIX Market Manual Upload Requests ($0.50)</h2>
+      <ul>
+        <li><strong>Available to All Marketers:</strong> Accessible directly below Website Manager in the Marketer Hub, even if you opted out of creating a website.</li>
+        <li><strong>Processing Fee:</strong> Each submission debits <strong>$0.50 worth of ORIX</strong> and routes your product details, cropped images (&lt;500 KB), contact line, and link to ORIX Admin for review and manual publishing.</li>
+        <li><strong>Approval &amp; Rejection:</strong> If approved, your item is published to ORIX Market and the ORIX website. If declined by Admin for policy or quality reasons, the <strong>ORIX fee paid for that request is automatically refunded</strong> to your wallet.</li>
+      </ul>
+    </section>
+
+    <!-- Section 7 -->
+    <section class="card" id="adverts">
+      <h2><span class="sec-num">7</span> Advertisement Orders (News, Pop-Up, Banner, Task)</h2>
+      <ul>
+        <li><strong>Prepaid Daily Rates:</strong> Advertisements are billed by placement type multiplied by selected duration (1–30 days): <strong>News (10,000 ORIX/day)</strong>, <strong>Pop-Up (30,000 ORIX/day)</strong>, <strong>Banner (50,000 ORIX/day)</strong>, and <strong>Task (50,000 ORIX/day)</strong>.</li>
+        <li><strong>Automatic Debit &amp; Review Queue:</strong> Your ORIX balance is debited upon submission and the order appears as <strong>Pending Approval</strong> in your Ad Orders list until reviewed by Admin.</li>
+        <li><strong>Approved Orders &amp; Cleanup:</strong> Once approved, your status updates to <strong>Order Approved</strong> and your campaign runs for the paid duration. Both marketers and administrators may delete approved/completed records from their respective history lists without affecting active wallet balances.</li>
+        <li><strong>Link &amp; Creative Requirements:</strong> Banner and Pop-Up ads require an image under 500 KB (transparent PNG recommended for Pop-Ups). Task ads require a valid, safe <code>https://</code> destination URL. News ads require a clear headline and body text.</li>
+      </ul>
+    </section>
+
+    <!-- Section 8 -->
+    <section class="card" id="moderation">
+      <h2><span class="sec-num">8</span> Prohibited Content, Moderation &amp; Refund Policy</h2>
+      <p>
+        To keep the Orix Revolution community safe and compliant with Google Play and advertising network standards, the
+        following are strictly prohibited across all OrixWeb websites, Market uploads, and Advertisements:
+      </p>
+      <ul>
+        <li>Fraudulent investment schemes, phishing links, malware, deceptive downloads, or counterfeit goods.</li>
+        <li>Adult/sexually explicit material, hate speech, harassment, illegal weapons, illicit drugs, or gambling scams.</li>
+        <li>Copyrighted or trademarked material used without authorization from the rights holder.</li>
+        <li>Misleading ad creatives designed to trick users into accidental clicks or fake system alerts.</li>
+      </ul>
+      <div class="callout success">
+        <strong>Automatic Refund Guarantee for Declined Submissions:</strong> If ORIX Admin declines a pending
+        <strong>Advertisement Order</strong> or pending <strong>ORIX Market Upload Request</strong> before publication,
+        100% of the ORIX debited for that order is refunded automatically to your Orix balance.
+      </div>
+      <div class="callout info">
+        <strong>Non-Refundable Services:</strong> Once an OrixWeb website application enters build/live status, a monthly
+        maintenance cycle is active, a custom domain upgrade is initiated, or an advertisement/upload is approved and
+        published, fees are non-refundable. Serious or repeated policy violations may result in suspension without refund.
+      </div>
+    </section>
+
+    <!-- Section 9 -->
+    <section class="card" id="contact">
+      <h2><span class="sec-num">9</span> Policy Updates &amp; Contact Information</h2>
+      <p>
+        We may update these OrixWeb Terms of Service or adjust service pricing as the Orix ecosystem evolves. Current
+        pricing is always displayed transparently inside the app before you confirm any transaction. Continued use of
+        OrixWeb services after an update constitutes acceptance of the revised terms.
+      </p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-label">Service Operator</div>
+          <div class="contact-val">DEXTIMANI DIGITAL SERVICES</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Support Email</div>
+          <div class="contact-val"><a href="mailto:dextimanidigitalservices@gmail.com">dextimanidigitalservices@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Phone / Support Line</div>
+          <div class="contact-val"><a href="tel:+2349133671146">+234 913 367 1146</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Office Address</div>
+          <div class="contact-val">11 Osondu Street, Aba, Abia State, Nigeria</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 Orix Revolution &middot; DEXTIMANI DIGITAL SERVICES. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://orixrevolution.site">Home</a>
+        <a href="https://orixrevolution.site/privacy">Privacy Policy</a>
+        <a href="https://orixrevolution.site/buy">Buy ORIX</a>
+        <a href="#top">Back to Top &uarr;</a>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>
